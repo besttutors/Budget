@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paisa Manager 2026 – CA Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#0a0a0f;--surface:#111118;--card:#161622;--card2:#1c1c2a;--border:#252538;--border2:#2e2e46;--income:#00c97a;--expense:#ff4d6d;--accent:#7c5cfc;--warn:#f59e0b;--info:#38bdf8;--danger:#ef4444;--text:#e2e2f0;--muted:#6868a0;--muted2:#9494c0;--upi:#4ade80;--cclr:#f59e0b;--cash:#8899aa;--nb:#818cf8;--emi:#fb923c;--shadow:0 2px 16px rgba(0,0,0,.4)}
+[data-theme="light"]{--bg:#eef1f8;--surface:#ffffff;--card:#ffffff;--card2:#f5f7ff;--border:#d8ddf0;--border2:#bec5e0;--income:#007a48;--expense:#cc1f40;--accent:#5b35d5;--warn:#b45309;--info:#0369a1;--danger:#dc2626;--text:#111128;--muted:#6070a0;--muted2:#3d4a7a;--upi:#15803d;--cclr:#92400e;--cash:#475569;--nb:#3730a3;--emi:#c2410c;--shadow:0 2px 16px rgba(80,80,180,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;background-image:radial-gradient(ellipse at 8% 0%,rgba(124,92,252,.1) 0%,transparent 45%),radial-gradient(ellipse at 92% 100%,rgba(0,201,122,.06) 0%,transparent 45%)}
+::placeholder{color:var(--muted);opacity:.7}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:100;box-shadow:var(--shadow);flex-wrap:wrap;gap:10px}
+.logo{font-size:1.1rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.logo em{color:var(--accent);font-style:normal}.logo small{font-size:.58rem;font-weight:500;color:var(--muted);margin-left:4px}
+.nt#nt-knowledge{color:var(--accent);border:1px solid rgba(124,92,252,.3)}
+.nt#nt-knowledge:hover{background:rgba(124,92,252,.12)}
+.nt#nt-knowledge.on{background:linear-gradient(135deg,var(--accent),#00c97a);color:#fff;border-color:transparent}
+.nav-tabs{display:flex;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nt{padding:6px 12px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-family:'Sora',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .18s;white-space:nowrap}
+.nt.on{background:var(--accent);color:#fff}
+.nav-r{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.thmtgl{display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:4px 11px 4px 7px;cursor:pointer;font-size:.74rem;font-weight:600;color:var(--muted);transition:all .2s;user-select:none;white-space:nowrap}
+.thmtgl:hover{border-color:var(--accent);color:var(--accent)}
+.ttrack{width:32px;height:17px;border-radius:20px;background:var(--border2);position:relative;transition:background .25s;flex-shrink:0}
+.tthumb{position:absolute;top:1.5px;left:1.5px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+[data-theme="light"] .ttrack{background:var(--accent)}
+[data-theme="light"] .tthumb{transform:translateX(15px)}
+.btn{padding:7px 13px;border-radius:8px;border:none;font-family:'Sora',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .18s}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--muted)}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-sm{padding:5px 10px;font-size:.71rem}
+.page{display:none;padding:20px 24px;max-width:1260px;margin:0 auto}.page.on{display:block}
+.ptitle{font-size:.95rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ptitle small{font-size:.69rem;font-weight:500;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2px 9px}
+.panel{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.ph{font-size:.74rem;font-weight:700;color:var(--muted2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.09em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:5px}
+.sstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
+.sc{background:var(--card);border:1.5px solid var(--border);border-radius:13px;padding:15px 13px;position:relative;overflow:hidden;transition:transform .2s;box-shadow:var(--shadow)}
+.sc:hover{transform:translateY(-2px)}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc.i::after{background:var(--income)}.sc.e::after{background:var(--expense)}.sc.b::after{background:var(--accent)}.sc.cc::after{background:var(--warn)}.sc.em::after{background:var(--emi)}.sc.nw::after{background:var(--info)}
+.sc-l{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.sc-v{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.sc-s{font-size:.65rem;color:var(--muted);margin-top:4px}
+.g2{display:grid;grid-template-columns:350px 1fr;gap:15px}
+.g22{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.gauto{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:13px}
+.fg{margin-bottom:10px}
+.fg label{display:block;font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--text);font-family:'Sora',sans-serif;font-size:.82rem;transition:border-color .18s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+select option{background:var(--card)}
+textarea{resize:vertical;min-height:52px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.ttgl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:13px}
+.tt{padding:7px 4px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Sora',sans-serif;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
+.tt.ai{background:rgba(0,201,122,.1);border-color:var(--income);color:var(--income)}
+.tt.ae{background:rgba(255,77,109,.1);border-color:var(--expense);color:var(--expense)}
+.tt.at{background:rgba(251,146,60,.1);border-color:var(--emi);color:var(--emi)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.chip{padding:4px 9px;border-radius:18px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Sora',sans-serif;font-size:.68rem;font-weight:600;cursor:pointer;transition:all .14s}
+.cup{background:rgba(74,222,128,.1);border-color:var(--upi);color:var(--upi)}
+.cca{background:rgba(245,158,11,.1);border-color:var(--cclr);color:var(--cclr)}
+.ccs{background:rgba(148,163,184,.1);border-color:var(--cash);color:var(--cash)}
+.cnb{background:rgba(129,140,248,.1);border-color:var(--nb);color:var(--nb)}
+.cwl{background:rgba(56,189,248,.1);border-color:var(--info);color:var(--info)}
+.con{background:rgba(124,92,252,.1);border-color:var(--accent);color:var(--accent)}
+.cof{background:rgba(148,163,184,.06);border-color:var(--cash);color:var(--muted2)}
+.subBtn{width:100%;padding:11px;border-radius:10px;border:none;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:5px}
+.sbI{background:var(--income);color:#001a0d}.sbE{background:var(--expense);color:#fff}.sbT{background:var(--emi);color:#fff}
+.subBtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.txl{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow-y:auto;padding-right:2px}
+.txl::-webkit-scrollbar{width:3px}.txl::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.txrow{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;transition:all .18s;animation:slid .25s ease}
+.txrow:hover{border-color:var(--border2);transform:translateX(2px)}
+@keyframes slid{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.txico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.txico.income{background:rgba(0,201,122,.1)}.txico.expense{background:rgba(255,77,109,.1)}.txico.transfer{background:rgba(251,146,60,.1)}
+.txbody{flex:1;min-width:0}
+.txdesc{font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txmeta{font-size:.66rem;color:var(--muted);margin-top:2px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;border-radius:4px;padding:1px 5px;font-size:.6rem;font-weight:700}
+.tup{background:rgba(74,222,128,.1);color:var(--upi)}.tcc{background:rgba(245,158,11,.1);color:var(--cclr)}
+.tcs{background:rgba(148,163,184,.1);color:var(--cash)}.tnb{background:rgba(129,140,248,.1);color:var(--nb)}
+.twl{background:rgba(56,189,248,.1);color:var(--info)}.ton{background:rgba(124,92,252,.1);color:var(--accent)}
+.tof{background:rgba(148,163,184,.06);color:var(--muted2)}.tcat{background:var(--surface);border:1px solid var(--border);color:var(--muted2)}
+.tgst{background:rgba(251,146,60,.08);color:var(--emi)}.trecur{background:rgba(56,189,248,.08);color:var(--info)}
+.txamt{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.88rem;text-align:right;flex-shrink:0}
+.txamt.income{color:var(--income)}.txamt.expense{color:var(--expense)}.txamt.transfer{color:var(--emi)}
+.txact{display:flex;gap:3px;opacity:0;transition:opacity .15s;flex-shrink:0}
+.txrow:hover .txact{opacity:1}
+.iab{width:23px;height:23px;border-radius:6px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.74rem;transition:all .14s}
+.iabe{background:rgba(124,92,252,.1);color:var(--accent)}.iabe:hover{background:rgba(124,92,252,.25)}
+.iabd{background:rgba(255,77,109,.07);color:var(--expense)}.iabd:hover{background:rgba(255,77,109,.22)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty .em{font-size:2rem;margin-bottom:7px}.empty p{font-size:.8rem}
+.fbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.fb{padding:4px 10px;border-radius:16px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Sora',sans-serif;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .14s}
+.fb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sinp{padding:6px 12px;border-radius:16px;font-size:.77rem}.msel{width:auto;padding:5px 10px;border-radius:8px;font-size:.75rem}
+.brow{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.brow-top{display:flex;justify-content:space-between;font-size:.74rem;font-weight:600}
+.btrack{height:6px;background:var(--surface);border-radius:4px;overflow:hidden}
+.bfill{height:100%;border-radius:4px;transition:width .5s}
+.bfill.ok{background:var(--income)}.bfill.warn{background:var(--warn)}.bfill.over{background:var(--expense)}
+.bpct{font-size:.63rem;color:var(--muted);display:flex;justify-content:space-between}
+.barchart{display:flex;flex-direction:column;gap:7px}
+.bcrow{display:flex;align-items:center;gap:8px;font-size:.74rem}
+.bclab{width:100px;color:var(--muted2);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bctrack{flex:1;height:6px;background:var(--surface);border-radius:4px;overflow:hidden}
+.bcfill{height:100%;border-radius:4px;transition:width .6s}
+.bcval{width:70px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted2)}
+.trend{display:flex;align-items:flex-end;gap:4px;height:100px}
+.tcol{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.tbars{display:flex;gap:2px;align-items:flex-end;height:78px}
+.tbar{width:9px;border-radius:3px 3px 0 0;min-height:3px;transition:height .5s}
+.tlbl{font-size:.58rem;color:var(--muted);text-align:center}
+.cccard{border-radius:15px;padding:18px;position:relative;overflow:hidden;transition:transform .2s;color:#fff}
+.cccard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.ccbank{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;opacity:.75;margin-bottom:4px}
+.ccname{font-size:1rem;font-weight:800;margin-bottom:8px}
+.ccnum{font-family:'JetBrains Mono',monospace;font-size:.76rem;letter-spacing:.15em;opacity:.65;margin-bottom:10px}
+.ccstats{display:flex;justify-content:space-between;gap:6px}
+.ccstat .csl{font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+.ccstat .csv{font-size:.82rem;font-weight:700;margin-top:1px}
+.ccbar{height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;margin-top:9px}
+.ccbarfill{height:100%;border-radius:2px;background:rgba(255,255,255,.85)}
+.ccalert{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:16px;font-size:.62rem;font-weight:700}
+.cca-ok{background:rgba(0,255,150,.15);color:#00ff96;border:1px solid rgba(0,255,150,.3)}
+.cca-warn{background:rgba(255,179,71,.2);color:#ffb347;border:1px solid rgba(255,179,71,.35)}
+.cca-danger{background:rgba(255,77,109,.2);color:#ff4d6d;border:1px solid rgba(255,77,109,.35)}
+.cc-add{background:var(--surface);border:2px dashed var(--border);border-radius:15px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s;color:var(--muted);min-height:150px}
+.cc-add:hover{border-color:var(--accent);color:var(--accent)}
+.strow{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.strow.paid{opacity:.45}
+.paybtn{padding:5px 12px;border-radius:7px;background:rgba(0,201,122,.1);color:var(--income);border:1px solid rgba(0,201,122,.25);font-family:'Sora',sans-serif;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .14s}
+.paybtn:hover{background:rgba(0,201,122,.22)}
+.paid-lbl{font-size:.7rem;color:var(--income);font-weight:700}
+.emicard{background:var(--card);border:1.5px solid var(--border);border-radius:13px;padding:16px}
+.emihead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.emirprog{height:5px;background:var(--surface);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.emirpfill{height:100%;border-radius:3px;background:var(--emi);transition:width .6s}
+.emiamt{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:600;color:var(--emi)}
+.goalcard{background:var(--card);border:1.5px solid var(--border);border-radius:13px;padding:16px}
+.goaltrack{height:7px;background:var(--surface);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.goalfill{height:100%;border-radius:4px;background:var(--accent);transition:width .6s}
+.taxrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:.8rem}
+.taxrow:last-child{border:none}
+.report-table{width:100%;border-collapse:collapse;font-size:.77rem}
+.report-table th{background:var(--surface);border:1px solid var(--border);padding:7px 9px;text-align:left;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.report-table td{border:1px solid var(--border);padding:6px 9px;vertical-align:middle}
+.report-table tr:hover td{background:var(--surface)}
+.report-table .tot td{font-weight:700;background:var(--card2)}
+/* ── Knowledge Page ── */
+.kn-card{background:var(--card);border:1.5px solid var(--border);border-radius:15px;padding:18px;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+.kn-card:hover{transform:translateY(-3px);border-color:var(--border2)}
+.kn-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kn-card.direct::before{background:linear-gradient(90deg,#7c5cfc,#a78bfa)}
+.kn-card.indirect::before{background:linear-gradient(90deg,#f59e0b,#fb923c)}
+.kn-card.invest::before{background:linear-gradient(90deg,#00c97a,#34d399)}
+.kn-card.salary::before{background:linear-gradient(90deg,#38bdf8,#818cf8)}
+.kn-card.gst::before{background:linear-gradient(90deg,#ff4d6d,#fb923c)}
+.kn-card.advanced::before{background:linear-gradient(90deg,#f472b6,#a78bfa)}
+.kn-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+.kn-badge.direct{background:rgba(124,92,252,.12);color:var(--accent);border:1px solid rgba(124,92,252,.25)}
+.kn-badge.indirect{background:rgba(245,158,11,.12);color:var(--warn);border:1px solid rgba(245,158,11,.25)}
+.kn-badge.invest{background:rgba(0,201,122,.12);color:var(--income);border:1px solid rgba(0,201,122,.25)}
+.kn-badge.salary{background:rgba(56,189,248,.12);color:var(--info);border:1px solid rgba(56,189,248,.25)}
+.kn-badge.gst{background:rgba(255,77,109,.12);color:var(--expense);border:1px solid rgba(255,77,109,.25)}
+.kn-badge.advanced{background:rgba(244,114,182,.12);color:#f472b6;border:1px solid rgba(244,114,182,.25)}
+.kn-title{font-size:.92rem;font-weight:800;margin-bottom:7px;line-height:1.3}
+.kn-desc{font-size:.77rem;color:var(--muted2);line-height:1.65;margin-bottom:10px}
+.kn-tips{display:flex;flex-direction:column;gap:5px}
+.kn-tip{display:flex;gap:8px;font-size:.74rem;color:var(--text);line-height:1.5;padding:6px 9px;background:var(--surface);border-radius:7px;border:1px solid var(--border)}
+.kn-tip-ico{flex-shrink:0;font-size:.85rem;margin-top:1px}
+.kn-amount{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--income);font-size:.8rem}
+.kn-limit{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--warn);font-size:.78rem}
+.kn-save{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);font-size:.78rem}
+.kn-expand{width:100%;text-align:left;background:transparent;border:none;color:var(--muted);font-family:'Sora',sans-serif;font-size:.7rem;font-weight:600;cursor:pointer;padding:6px 0 0;display:flex;align-items:center;gap:4px;transition:color .15s}
+.kn-expand:hover{color:var(--accent)}
+.kn-extra{display:none;margin-top:8px}
+.kn-extra.open{display:block}
+.kn-table{width:100%;border-collapse:collapse;font-size:.72rem;margin-top:5px}
+.kn-table th{background:var(--surface);border:1px solid var(--border);padding:5px 8px;text-align:left;color:var(--muted);font-weight:700;font-size:.63rem;text-transform:uppercase}
+.kn-table td{border:1px solid var(--border);padding:5px 8px;vertical-align:middle}
+.kn-table tr:hover td{background:var(--surface)}
+.kn-highlight{background:linear-gradient(135deg,rgba(124,92,252,.06),rgba(0,201,122,.04));border:1px solid rgba(124,92,252,.15);border-radius:8px;padding:8px 11px;font-size:.73rem;color:var(--muted2);margin-top:8px;line-height:1.6}
+@media print{#page-knowledge .no-print{display:none}.nav,.no-print{display:none!important}.page{padding:0!important;max-width:100%!important}body{background:#fff!important;color:#000!important}.report-table th,.report-table td{border-color:#ccc!important;color:#000!important;background:#fff!important}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1.5px solid var(--border);border-radius:17px;padding:22px;width:90%;max-width:480px;transform:scale(.95);transition:transform .2s;max-height:90vh;overflow-y:auto}
+.ov.open .modal{transform:scale(1)}
+.modal h2{font-size:.95rem;font-weight:700;margin-bottom:14px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:13px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1.5px solid var(--border);border-radius:11px;padding:10px 16px;font-size:.78rem;font-weight:600;z-index:9999;transform:translateY(70px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:8px;max-width:280px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.toast.show{transform:translateY(0);opacity:1}
+.abanner{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:9px;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:.76rem;margin-bottom:10px;color:var(--danger)}
+.abanner.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:var(--warn)}
+.abanner.info{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.25);color:var(--info)}
+#alertsBox{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.dupe-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:6px 10px;font-size:.72rem;color:var(--warn);display:none;margin-bottom:8px}
+.recur-note{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:8px;padding:5px 9px;font-size:.71rem;color:var(--info);margin-top:5px;display:none}
+.fy-badge{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:4px 11px;font-size:.7rem;font-weight:600;color:var(--muted2)}
+@media(max-width:1024px){.sstrip{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:700px){.nav{padding:10px 13px}.page{padding:12px 13px}.sstrip{grid-template-columns:1fr 1fr}.nt{padding:5px 8px;font-size:.7rem}.g22{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="logo">💰 Paisa<em>Manager</em><small>CA Edition 2026</small></div>
+  <div class="nav-tabs">
+    <button class="nt on" onclick="goPage('dash')">📊 Dashboard</button>
+    <button class="nt" onclick="goPage('txn')">📋 Transactions</button>
+    <button class="nt" onclick="goPage('cc')">💳 Cards</button>
+    <button class="nt" onclick="goPage('emi')">📦 EMI</button>
+    <button class="nt" onclick="goPage('goals')">🎯 Goals</button>
+    <button class="nt" onclick="goPage('tax')">🧾 Tax</button>
+    <button class="nt" onclick="goPage('report')">📄 Report</button>
+    <button class="nt" onclick="goPage('knowledge')" id="nt-knowledge">📚 SK Knowledge</button>
+  </div>
+  <div class="nav-r">
+    <button class="btn btn-ghost btn-sm" onclick="openNW()">🏦 Net Worth</button>
+    <div class="thmtgl" onclick="toggleTheme()" title="T key">
+      <div class="ttrack"><div class="tthumb"></div></div>
+      <span id="thlbl">☀️ Light</span>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="openM('mExport')" title="Export Data">⬇ Export</button>
+      <button class="btn btn-ghost btn-sm" onclick="openM('mImport')" title="Import Data">⬆ Import</button>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="page on" id="page-dash">
+  <div id="alertsBox"></div>
+  <div class="sstrip">
+    <div class="sc i"><div class="sc-l">💚 Income (Month)</div><div class="sc-v" id="ds-inc">₹0</div><div class="sc-s" id="ds-inc2">0 entries</div></div>
+    <div class="sc e"><div class="sc-l">🔴 Expense (Month)</div><div class="sc-v" id="ds-exp">₹0</div><div class="sc-s" id="ds-exp2">0 entries</div></div>
+    <div class="sc b"><div class="sc-l">💜 Overall Balance</div><div class="sc-v" id="ds-bal">₹0</div><div class="sc-s" id="ds-bal2">–</div></div>
+    <div class="sc cc"><div class="sc-l">💳 CC Outstanding</div><div class="sc-v" id="ds-cc">₹0</div><div class="sc-s" id="ds-cc2">No cards</div></div>
+    <div class="sc em"><div class="sc-l">📦 EMI/Month</div><div class="sc-v" id="ds-emi">₹0</div><div class="sc-s" id="ds-emi2">0 active</div></div>
+    <div class="sc nw"><div class="sc-l">🏦 Net Worth</div><div class="sc-v" id="ds-nw">₹0</div><div class="sc-s" id="ds-nw2">assets – liabilities</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+    <span class="fy-badge" id="fyBadge">FY 2025-26</span>
+    <select class="msel" id="fyFilter" onchange="renderDash()">
+      <option value="this_month">This Month</option>
+      <option value="last_month">Last Month</option>
+      <option value="this_fy">This Financial Year (Apr–Mar)</option>
+      <option value="last_fy">Last Financial Year</option>
+      <option value="all">All Time</option>
+    </select>
+  </div>
+  <div class="g22" style="margin-bottom:13px">
+    <div class="panel"><div class="ph"><span><span class="dot"></span>Spending by Payment Mode</span></div><div class="barchart" id="modeChart"></div></div>
+    <div class="panel"><div class="ph"><span><span class="dot"></span>Top Expense Categories</span></div><div class="barchart" id="catChart"></div></div>
+    <div class="panel">
+      <div class="ph"><span><span class="dot"></span>6-Month Trend</span>
+        <div style="display:flex;gap:8px;font-size:.66rem;align-items:center">
+          <span style="width:7px;height:7px;border-radius:2px;background:var(--income);display:inline-block"></span>Inc
+          <span style="width:7px;height:7px;border-radius:2px;background:var(--expense);display:inline-block"></span>Exp
+        </div>
+      </div>
+      <div class="trend" id="trendChart"></div>
+    </div>
+    <div class="panel"><div class="ph"><span><span class="dot"></span>Online vs Offline</span></div><div class="barchart" id="onlineChart"></div><div id="platformChart" style="margin-top:11px"></div></div>
+  </div>
+  <div class="panel" style="margin-bottom:13px">
+    <div class="ph"><span><span class="dot"></span>Budget Status (This Month)</span><button class="btn btn-ghost btn-sm" onclick="goPage('txn')">Manage →</button></div>
+    <div id="dashBudget"><div style="color:var(--muted);font-size:.8rem">Koi budget set nahi.</div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span><span class="dot"></span>Recent Transactions</span><button class="btn btn-ghost btn-sm" onclick="goPage('txn')">All →</button></div>
+    <div class="txl" id="recentList"></div>
+  </div>
+</div>
+
+<!-- TRANSACTIONS -->
+<div class="page" id="page-txn">
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <div class="panel" style="position:sticky;top:66px">
+        <div class="ph"><span><span class="dot"></span><span id="formHd">Naya Transaction</span></span></div>
+        <div class="ttgl">
+          <button class="tt ai" id="tt-inc" onclick="setType('income')">↑ Income</button>
+          <button class="tt" id="tt-exp" onclick="setType('expense')">↓ Expense</button>
+          <button class="tt" id="tt-trf" onclick="setType('transfer')">⟳ Transfer</button>
+        </div>
+        <div class="dupe-warn" id="dupeWarn">⚠️ Same amount & date already exist – duplicate check karo!</div>
+        <div class="fg"><label>Description *</label><input id="f-desc" type="text" placeholder="e.g. Salary, Amazon order, Rent..." oninput="checkDupe()"/></div>
+        <div class="r2">
+          <div class="fg"><label>Amount (₹) *</label><input id="f-amt" type="number" placeholder="0.00" min="0" step="0.01" oninput="checkDupe()"/></div>
+          <div class="fg"><label>Date *</label><input id="f-date" type="date" oninput="checkDupe()"/></div>
+        </div>
+        <div class="fg"><label>GST Amount (₹) <span style="color:var(--muted);font-weight:400;font-size:.62rem">– included in total</span></label><input id="f-gst" type="number" placeholder="0.00" min="0" step="0.01"/></div>
+        <div class="fg"><label>Payment Mode</label>
+          <div class="chips" id="modeChips">
+            <button class="chip" data-m="UPI" onclick="selMode(this)">📱 UPI</button>
+            <button class="chip" data-m="Credit Card" onclick="selMode(this)">💳 CC</button>
+            <button class="chip" data-m="Debit Card" onclick="selMode(this)">🏦 Debit</button>
+            <button class="chip" data-m="Cash" onclick="selMode(this)">💵 Cash</button>
+            <button class="chip" data-m="Net Banking" onclick="selMode(this)">🌐 NetBank</button>
+            <button class="chip" data-m="Wallet" onclick="selMode(this)">👛 Wallet</button>
+          </div>
+        </div>
+        <div class="fg" id="upiSel" style="display:none"><label>UPI App</label>
+          <div class="chips">
+            <button class="chip" data-u="GPay" onclick="selUPI(this)">GPay</button>
+            <button class="chip" data-u="PhonePe" onclick="selUPI(this)">PhonePe</button>
+            <button class="chip" data-u="Paytm" onclick="selUPI(this)">Paytm</button>
+            <button class="chip" data-u="BHIM" onclick="selUPI(this)">BHIM</button>
+            <button class="chip" data-u="Amazon Pay" onclick="selUPI(this)">Amazon Pay</button>
+            <button class="chip" data-u="Cred" onclick="selUPI(this)">Cred</button>
+            <button class="chip" data-u="Other UPI" onclick="selUPI(this)">Other</button>
+          </div>
+        </div>
+        <div class="fg" id="ccSel" style="display:none"><label>Credit Card</label><select id="f-ccid"><option value="">– Choose –</option></select></div>
+        <div class="fg"><label>Purchase Type</label>
+          <div class="chips" id="ptChips">
+            <button class="chip" data-pt="Online" onclick="selPT(this)">🌐 Online</button>
+            <button class="chip" data-pt="Offline" onclick="selPT(this)">🏪 Offline</button>
+          </div>
+        </div>
+        <div class="fg" id="platFg" style="display:none"><label>Platform / App</label>
+          <div class="chips">
+            <button class="chip" data-pl="Amazon" onclick="selPL(this)">Amazon</button>
+            <button class="chip" data-pl="Flipkart" onclick="selPL(this)">Flipkart</button>
+            <button class="chip" data-pl="Meesho" onclick="selPL(this)">Meesho</button>
+            <button class="chip" data-pl="Zomato" onclick="selPL(this)">Zomato</button>
+            <button class="chip" data-pl="Swiggy" onclick="selPL(this)">Swiggy</button>
+            <button class="chip" data-pl="Blinkit" onclick="selPL(this)">Blinkit</button>
+            <button class="chip" data-pl="Zepto" onclick="selPL(this)">Zepto</button>
+            <button class="chip" data-pl="BigBasket" onclick="selPL(this)">BigBasket</button>
+            <button class="chip" data-pl="Myntra" onclick="selPL(this)">Myntra</button>
+            <button class="chip" data-pl="Nykaa" onclick="selPL(this)">Nykaa</button>
+            <button class="chip" data-pl="Ajio" onclick="selPL(this)">Ajio</button>
+            <button class="chip" data-pl="BookMyShow" onclick="selPL(this)">BookMyShow</button>
+            <button class="chip" data-pl="Ola/Uber" onclick="selPL(this)">Ola/Uber</button>
+            <button class="chip" data-pl="Other" onclick="selPL(this)">Other</button>
+          </div>
+        </div>
+        <div class="r2">
+          <div class="fg"><label>Category</label>
+            <select id="f-cat">
+              <option value="">– Category –</option>
+              <optgroup label="Income"><option>Salary</option><option>Freelance</option><option>Business</option><option>Investment Return</option><option>Rental Income</option><option>Gift Received</option><option>Cashback/Reward</option><option>Other Income</option></optgroup>
+              <optgroup label="Food"><option>Food &amp; Dining</option><option>Grocery</option><option>Coffee &amp; Snacks</option></optgroup>
+              <optgroup label="Housing"><option>Rent</option><option>Home Loan EMI</option><option>Maintenance</option></optgroup>
+              <optgroup label="Utilities"><option>Electricity</option><option>Mobile/DTH</option><option>Internet</option><option>Water/Gas</option></optgroup>
+              <optgroup label="Shopping"><option>Clothing &amp; Fashion</option><option>Electronics</option><option>Home &amp; Kitchen</option><option>Beauty &amp; Care</option><option>Books</option></optgroup>
+              <optgroup label="Transport"><option>Petrol/CNG</option><option>Auto/Cab</option><option>Public Transport</option><option>Vehicle EMI</option><option>Vehicle Maintenance</option></optgroup>
+              <optgroup label="Finance"><option>EMI Payment</option><option>CC Bill Payment</option><option>Insurance</option><option>SIP/Investment</option><option>Bank Charges</option></optgroup>
+              <optgroup label="Health &amp; Edu"><option>Healthcare/Medicine</option><option>Education/Tuition</option></optgroup>
+              <optgroup label="Misc"><option>Entertainment</option><option>Travel/Vacation</option><option>Gifts Given</option><option>Subscription</option><option>Other</option></optgroup>
+            </select>
+          </div>
+          <div class="fg"><label>Merchant</label><input id="f-merchant" type="text" placeholder="Shop/App name"/></div>
+        </div>
+        <div class="fg"><label>Recurring?</label>
+          <select id="f-recur" onchange="document.getElementById('recurNote').style.display=this.value?'block':'none'">
+            <option value="">– One-time –</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option>
+          </select>
+          <div class="recur-note" id="recurNote">🔄 Recurring mark ho jayegi</div>
+        </div>
+        <div class="fg"><label>Note</label><textarea id="f-note" placeholder="Extra info..."></textarea></div>
+        <input type="hidden" id="f-eid"/>
+        <button class="subBtn sbI" id="submitBtn" onclick="submitTx()">+ Add Income</button>
+      </div>
+      <div class="panel" id="budgetPanel">
+        <div class="ph"><span><span class="dot"></span>Monthly Budgets</span><button class="btn btn-ghost btn-sm" onclick="openM('mBudget')">+ Set Budget</button></div>
+        <div id="budgetList"><div style="color:var(--muted);font-size:.8rem">Koi budget nahi set hai.</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:11px">
+        <div class="ph" style="margin:0"><span class="dot"></span>All Transactions</div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <select class="msel" id="mFilter" onchange="renderTxList()"></select>
+          <input class="sinp" type="text" id="srchBox" placeholder="🔍 Search..." oninput="renderTxList()"/>
+        </div>
+      </div>
+      <div class="fbar">
+        <button class="fb on" onclick="setF('all',this)">All</button>
+        <button class="fb" onclick="setF('income',this)">Income</button>
+        <button class="fb" onclick="setF('expense',this)">Expense</button>
+        <button class="fb" onclick="setF('upi',this)">UPI</button>
+        <button class="fb" onclick="setF('cc',this)">Credit Card</button>
+        <button class="fb" onclick="setF('online',this)">Online</button>
+        <button class="fb" onclick="setF('offline',this)">Offline</button>
+        <button class="fb" onclick="setF('gst',this)">Has GST</button>
+        <button class="fb" onclick="setF('recur',this)">Recurring</button>
+      </div>
+      <div class="txl" id="txList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CREDIT CARDS -->
+<div class="page" id="page-cc">
+  <div class="ptitle">💳 Credit Card Manager <small>Billing cycle tracker</small></div>
+  <div class="gauto" id="ccGrid" style="margin-bottom:16px">
+    <div class="cc-add" onclick="openM('mCC')"><div style="font-size:1.5rem">＋</div><div style="font-size:.8rem;font-weight:600">New Card Add Karo</div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span><span class="dot"></span>Upcoming Bill Payments</span><span style="font-size:.68rem;color:var(--info)">💡 Billing date se pehle pay karo!</span></div>
+    <div style="display:flex;flex-direction:column;gap:7px" id="ccStmts"><div style="color:var(--muted);font-size:.8rem">Koi card nahi.</div></div>
+  </div>
+</div>
+
+<!-- EMI -->
+<div class="page" id="page-emi">
+  <div class="ptitle">📦 EMI Tracker <small>Loan &amp; installment manager</small>
+    <button class="btn btn-primary btn-sm no-print" style="margin-left:auto" onclick="openM('mEMI')">+ New EMI</button>
+  </div>
+  <div class="gauto" id="emiGrid"><div style="color:var(--muted);font-size:.8rem">Koi EMI nahi.</div></div>
+</div>
+
+<!-- GOALS -->
+<div class="page" id="page-goals">
+  <div class="ptitle">🎯 Savings Goals <small>Apne sapne track karo</small>
+    <button class="btn btn-primary btn-sm no-print" style="margin-left:auto" onclick="openM('mGoal')">+ New Goal</button>
+  </div>
+  <div class="gauto" id="goalGrid"><div style="color:var(--muted);font-size:.8rem">Koi goal nahi.</div></div>
+</div>
+
+<!-- TAX -->
+<div class="page" id="page-tax">
+  <div class="ptitle">🧾 Income Tax Estimator <small>FY 2025-26 | Old &amp; New Regime</small></div>
+  <div class="g22">
+    <div class="panel">
+      <div class="ph"><span class="dot"></span>Income Details</div>
+      <div class="fg"><label>Annual Salary / Total Income (₹)</label><input id="tx-salary" type="number" placeholder="800000" oninput="calcTax()"/></div>
+      <div class="fg"><label>HRA Received (₹/year)</label><input id="tx-hra" type="number" placeholder="120000" oninput="calcTax()"/></div>
+      <div class="fg"><label>Rent Paid (₹/year) – HRA exemption ke liye</label><input id="tx-rent" type="number" placeholder="144000" oninput="calcTax()"/></div>
+      <div class="fg"><label>City Type</label>
+        <select id="tx-city" onchange="calcTax()">
+          <option value="metro">Metro (Delhi/Mumbai/Chennai/Kolkata)</option>
+          <option value="nonmetro">Non-Metro</option>
+        </select>
+      </div>
+      <div class="ph" style="margin-top:12px"><span class="dot"></span>Deductions (Old Regime)</div>
+      <div class="fg"><label>80C – PF, PPF, ELSS, LIC etc. (Max ₹1.5L)</label><input id="tx-80c" type="number" placeholder="150000" oninput="calcTax()"/></div>
+      <div class="fg"><label>80D – Health Insurance</label><input id="tx-80d" type="number" placeholder="25000" oninput="calcTax()"/></div>
+      <div class="fg"><label>80CCD(1B) – NPS (Max ₹50K)</label><input id="tx-nps" type="number" placeholder="50000" oninput="calcTax()"/></div>
+      <div class="fg"><label>Home Loan Interest – Sec 24b (Max ₹2L)</label><input id="tx-homeloan" type="number" placeholder="0" oninput="calcTax()"/></div>
+      <div class="fg"><label>Other Deductions</label><input id="tx-other" type="number" placeholder="0" oninput="calcTax()"/></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="dot"></span>Tax Calculation</div>
+      <div style="display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="taxRegOld" onclick="setRegime('old')">Old Regime</button>
+        <button class="btn btn-ghost" id="taxRegNew" onclick="setRegime('new')">New Regime</button>
+      </div>
+      <div id="taxResult"><div style="color:var(--muted);font-size:.83rem">Pehle income details fill karo →</div></div>
+      <div style="margin-top:14px;padding:10px;background:var(--surface);border-radius:9px;font-size:.71rem;color:var(--muted);line-height:1.7">
+        ⚠️ Ye sirf estimate hai. Tax file karne se pehle CA se consult zaroor karo.<br>
+        💡 Dono regimes compare karke jo kam tax ho woh choose karo.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div class="page" id="page-report">
+  <div class="panel no-print" style="margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-weight:700;font-size:.95rem">📄 Monthly Statement</div>
+      <div style="font-size:.73rem;color:var(--muted);margin-top:2px">CA ko dene layak – Print ya PDF save karo</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <select class="msel" id="rptMonth" onchange="renderReport()"></select>
+      <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportExcelReport()" style="border-color:var(--income);color:var(--income)">📊 Excel</button>
+    </div>
+  </div>
+  <div id="reportContent"></div>
+</div>
+
+<!-- FINANCE KNOWLEDGE PAGE -->
+<div class="page" id="page-knowledge">
+
+<!-- Hero Banner -->
+<div style="background:linear-gradient(135deg,#1a0a3e 0%,#0d1f3c 50%,#0a2e1a 100%);border-radius:18px;padding:28px 28px 22px;margin-bottom:20px;position:relative;overflow:hidden;border:1.5px solid rgba(124,92,252,.3)">
+  <div style="position:absolute;top:-30px;right:-30px;width:180px;height:180px;background:radial-gradient(circle,rgba(124,92,252,.18) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-20px;left:-20px;width:140px;height:140px;background:radial-gradient(circle,rgba(0,201,122,.12) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="display:flex;align-items:center;gap:13px;margin-bottom:10px;flex-wrap:wrap">
+    <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#00c97a);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🎓</div>
+    <div>
+      <div style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em">Finance Knowledge Hub</div>
+      <div style="font-size:.76rem;color:rgba(255,255,255,.55);margin-top:2px;font-weight:500">By <span style="color:#a78bfa;font-weight:700">SK Gupta Sir</span> · Tax Saving Master Guide 2025-26</div>
+    </div>
+  </div>
+  <div style="font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.7;max-width:700px">
+    Direct & Indirect dono taxes ka poora gyaan — legal tax saving tips, investment tricks, GST planning aur bahut kuch. Ye knowledge aapko financially smart banayegi! 💡
+  </div>
+  <!-- Quick Stats Bar -->
+  <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap">
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 14px;font-size:.69rem;font-weight:600;color:rgba(255,255,255,.7)">📋 Direct Tax Tips</div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 14px;font-size:.69rem;font-weight:600;color:rgba(255,255,255,.7)">🏭 Indirect Tax (GST)</div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 14px;font-size:.69rem;font-weight:600;color:rgba(255,255,255,.7)">💰 80C/80D Deductions</div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:7px 14px;font-size:.69rem;font-weight:600;color:rgba(255,255,255,.7)">🧠 Smart Planning</div>
+  </div>
+</div>
+
+<!-- Category Filter Tabs -->
+<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px" id="knTabBar">
+  <button class="fb on" onclick="filterKn('all',this)">🌐 Sab Dekho</button>
+  <button class="fb" onclick="filterKn('direct',this)">📊 Direct Tax</button>
+  <button class="fb" onclick="filterKn('indirect',this)">🏭 Indirect Tax</button>
+  <button class="fb" onclick="filterKn('invest',this)">📈 Investment</button>
+  <button class="fb" onclick="filterKn('salary',this)">💼 Salary Tips</button>
+  <button class="fb" onclick="filterKn('gst',this)">🧾 GST Tricks</button>
+  <button class="fb" onclick="filterKn('advanced',this)">⚡ Advanced</button>
+</div>
+
+<!-- Search -->
+<div style="margin-bottom:18px">
+  <input class="sinp" type="text" id="knSearch" placeholder="🔍 Tips search karo... e.g. 80C, HRA, GST, NPS" oninput="searchKn(this.value)" style="max-width:400px;border-radius:10px;padding:9px 14px"/>
+</div>
+
+<div id="knGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px"></div>
+
+</div>
+<div class="ov" id="mBudget">
+  <div class="modal"><h2>💰 Budget Set Karo</h2>
+    <div class="fg"><label>Category</label>
+      <select id="b-cat"><option>Food &amp; Dining</option><option>Grocery</option><option>Transport</option><option>Shopping</option><option>Entertainment</option><option>Utilities</option><option>Healthcare/Medicine</option><option>Education/Tuition</option><option>EMI Payment</option><option>Petrol/CNG</option><option>Clothing &amp; Fashion</option><option>Other</option></select></div>
+    <div class="fg"><label>Monthly Budget Limit (₹)</label><input id="b-amt" type="number" placeholder="5000"/></div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mBudget')">Cancel</button><button class="btn btn-primary" onclick="addBudget()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mCC">
+  <div class="modal"><h2>💳 New Credit Card</h2>
+    <div class="fg"><label>Card Name *</label><input id="cc-name" type="text" placeholder="e.g. HDFC Millennia"/></div>
+    <div class="r2">
+      <div class="fg"><label>Bank *</label>
+        <select id="cc-bank"><option>HDFC</option><option>SBI</option><option>ICICI</option><option>Axis</option><option>Kotak</option><option>YES Bank</option><option>IndusInd</option><option>AMEX</option><option>RBL</option><option>AU Small Finance</option><option>IDFC First</option><option>Other</option></select></div>
+      <div class="fg"><label>Last 4 Digits</label><input id="cc-last4" type="text" placeholder="XXXX" maxlength="4"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Credit Limit (₹)</label><input id="cc-limit" type="number" placeholder="100000"/></div>
+      <div class="fg"><label>Current Outstanding (₹)</label><input id="cc-out" type="number" placeholder="0"/></div>
+    </div>
+    <div class="r3">
+      <div class="fg"><label>Statement Date</label><input id="cc-stmt" type="number" placeholder="1-28" min="1" max="28"/></div>
+      <div class="fg"><label>Due Days (after stmt)</label><input id="cc-due" type="number" placeholder="20" value="20"/></div>
+      <div class="fg"><label>Min Due %</label><input id="cc-minpct" type="number" placeholder="5" value="5"/></div>
+    </div>
+    <div class="fg"><label>Card Color</label>
+      <div class="chips" id="ccColorChips">
+        <button class="chip" data-c="linear-gradient(135deg,#1a1a3e,#3d2c8d)" onclick="selCCC(this)">🟣 Indigo</button>
+        <button class="chip" data-c="linear-gradient(135deg,#0f2027,#2c5364)" onclick="selCCC(this)">🔵 Ocean</button>
+        <button class="chip" data-c="linear-gradient(135deg,#200122,#6f0000)" onclick="selCCC(this)">🔴 Ruby</button>
+        <button class="chip" data-c="linear-gradient(135deg,#093028,#237a57)" onclick="selCCC(this)">🟢 Forest</button>
+        <button class="chip" data-c="linear-gradient(135deg,#c79400,#7d4e00)" onclick="selCCC(this)">🟡 Gold</button>
+        <button class="chip" data-c="linear-gradient(135deg,#1c1c1e,#3a3a3c)" onclick="selCCC(this)">⚫ Titanium</button>
+      </div>
+    </div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mCC')">Cancel</button><button class="btn btn-primary" onclick="addCC()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mEMI">
+  <div class="modal"><h2>📦 New EMI / Loan</h2>
+    <div class="fg"><label>Item Name *</label><input id="em-name" type="text" placeholder="iPhone, AC, Home Loan..."/></div>
+    <div class="r2">
+      <div class="fg"><label>Total Amount (₹) *</label><input id="em-total" type="number" placeholder="50000"/></div>
+      <div class="fg"><label>EMI/Month (₹) *</label><input id="em-monthly" type="number" placeholder="4500"/></div>
+    </div>
+    <div class="r3">
+      <div class="fg"><label>Total Months *</label><input id="em-months" type="number" placeholder="12"/></div>
+      <div class="fg"><label>Months Already Paid</label><input id="em-paid" type="number" placeholder="0" value="0"/></div>
+      <div class="fg"><label>EMI Date (har month)</label><input id="em-day" type="number" placeholder="5" min="1" max="28"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Start Date *</label><input id="em-start" type="date"/></div>
+      <div class="fg"><label>Bank / Lender</label><input id="em-bank" type="text" placeholder="HDFC, Bajaj..."/></div>
+    </div>
+    <div class="fg"><label>Interest Rate % p.a.</label><input id="em-rate" type="number" placeholder="12" step="0.1"/></div>
+    <div class="fg"><label>Linked Credit Card</label><select id="em-cc"><option value="">No card</option></select></div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mEMI')">Cancel</button><button class="btn btn-primary" onclick="addEMI()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mGoal">
+  <div class="modal"><h2>🎯 New Savings Goal</h2>
+    <div class="fg"><label>Goal Name *</label><input id="g-name" type="text" placeholder="Goa Trip, New Phone, Emergency Fund..."/></div>
+    <div class="r2">
+      <div class="fg"><label>Target Amount (₹) *</label><input id="g-target" type="number" placeholder="50000"/></div>
+      <div class="fg"><label>Already Saved (₹)</label><input id="g-saved" type="number" placeholder="0" value="0"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Target Date</label><input id="g-date" type="date"/></div>
+      <div class="fg"><label>Monthly Saving Plan (₹)</label><input id="g-monthly" type="number" placeholder="5000"/></div>
+    </div>
+    <div class="fg"><label>Icon</label>
+      <div class="chips">
+        <button class="chip" data-ico="✈️" onclick="selGIco(this)">✈️ Travel</button>
+        <button class="chip" data-ico="📱" onclick="selGIco(this)">📱 Phone</button>
+        <button class="chip" data-ico="🏠" onclick="selGIco(this)">🏠 House</button>
+        <button class="chip" data-ico="🚗" onclick="selGIco(this)">🚗 Car</button>
+        <button class="chip" data-ico="💒" onclick="selGIco(this)">💒 Wedding</button>
+        <button class="chip" data-ico="🎓" onclick="selGIco(this)">🎓 Education</button>
+        <button class="chip" data-ico="🛡️" onclick="selGIco(this)">🛡️ Emergency</button>
+        <button class="chip" data-ico="🎯" onclick="selGIco(this)">🎯 Other</button>
+      </div>
+    </div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mGoal')">Cancel</button><button class="btn btn-primary" onclick="addGoal()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mPay">
+  <div class="modal"><h2>✅ CC Bill Payment</h2>
+    <div id="payBody"></div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mPay')">Cancel</button><button class="btn btn-primary" onclick="confirmPay()">Pay Mark Karo</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mEdit">
+  <div class="modal"><h2>✏️ Transaction Edit</h2>
+    <div class="fg"><label>Description</label><input id="e-desc" type="text"/></div>
+    <div class="r2">
+      <div class="fg"><label>Amount (₹)</label><input id="e-amt" type="number"/></div>
+      <div class="fg"><label>Date</label><input id="e-date" type="date"/></div>
+    </div>
+    <div class="fg"><label>GST (₹)</label><input id="e-gst" type="number" placeholder="0"/></div>
+    <div class="fg"><label>Note</label><textarea id="e-note"></textarea></div>
+    <input type="hidden" id="e-id"/>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mEdit')">Cancel</button><button class="btn btn-primary" onclick="saveEdit()">Update</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mNW">
+  <div class="modal" style="max-width:520px"><h2>🏦 Net Worth Update Karo</h2>
+    <div class="ph" style="margin-bottom:8px"><span class="dot"></span>Assets</div>
+    <div class="r2">
+      <div class="fg"><label>Bank Balance (₹)</label><input id="nw-bank" type="number" placeholder="50000"/></div>
+      <div class="fg"><label>FD / RD (₹)</label><input id="nw-fd" type="number" placeholder="0"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Mutual Funds / Stocks (₹)</label><input id="nw-mf" type="number" placeholder="0"/></div>
+      <div class="fg"><label>PPF / EPF (₹)</label><input id="nw-ppf" type="number" placeholder="0"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Real Estate Value (₹)</label><input id="nw-re" type="number" placeholder="0"/></div>
+      <div class="fg"><label>Gold / Jewellery (₹)</label><input id="nw-gold" type="number" placeholder="0"/></div>
+    </div>
+    <div class="fg"><label>Other Assets (₹)</label><input id="nw-oa" type="number" placeholder="0"/></div>
+    <div class="ph" style="margin-top:11px;margin-bottom:8px"><span class="dot"></span>Liabilities</div>
+    <div class="r2">
+      <div class="fg"><label>Home Loan Outstanding (₹)</label><input id="nw-hl" type="number" placeholder="0"/></div>
+      <div class="fg"><label>Personal Loan (₹)</label><input id="nw-pl" type="number" placeholder="0"/></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>CC Outstanding (auto)</label><input id="nw-cc" type="number" disabled style="opacity:.5"/></div>
+      <div class="fg"><label>Other Loans (₹)</label><input id="nw-ol" type="number" placeholder="0"/></div>
+    </div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mNW')">Cancel</button><button class="btn btn-primary" onclick="saveNW()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="mImport">
+  <div class="modal"><h2>📥 Data Import</h2>
+    <div style="display:flex;gap:5px;margin-bottom:13px">
+      <button class="btn btn-primary btn-sm" id="imp-tab-json" onclick="switchImpTab('json')">📄 JSON Backup</button>
+      <button class="btn btn-ghost btn-sm" id="imp-tab-excel" onclick="switchImpTab('excel')">📊 Excel File</button>
+    </div>
+    <div id="imp-json-body">
+      <div class="fg"><label>JSON paste karo</label><textarea id="importData" style="min-height:100px;font-family:'JetBrains Mono',monospace;font-size:.72rem" placeholder='{"transactions":[...],"creditCards":[...],...}'></textarea></div>
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:8px">⚠️ Existing data ke saath merge hoga</div>
+    </div>
+    <div id="imp-excel-body" style="display:none">
+      <div style="background:var(--surface);border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;margin-bottom:10px;cursor:pointer" onclick="document.getElementById('excelImportFile').click()" id="excelDropZone">
+        <div style="font-size:1.5rem;margin-bottom:5px">📊</div>
+        <div style="font-weight:600;font-size:.82rem">Excel file drag karo ya click karke select karo</div>
+        <div style="font-size:.7rem;color:var(--muted);margin-top:3px">.xlsx ya .xls file supported hai</div>
+      </div>
+      <input type="file" id="excelImportFile" accept=".xlsx,.xls" style="display:none" onchange="handleExcelImport(this)"/>
+      <div id="excelImportStatus" style="font-size:.76rem;color:var(--muted);display:none"></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:6px">💡 Format: Pehle Excel mein export karo, wahi format mein import hoga</div>
+    </div>
+    <div class="mact">
+      <button class="btn btn-ghost" onclick="closeM('mImport')">Cancel</button>
+      <button class="btn btn-primary" id="impBtn" onclick="doImport()">Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="ov" id="mExport">
+  <div class="modal"><h2>⬇ Data Export</h2>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:13px">
+      <div onclick="exportJSON()" style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .18s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:1.4rem">📄</div>
+        <div><div style="font-weight:700;font-size:.84rem">JSON Backup</div><div style="font-size:.69rem;color:var(--muted);margin-top:2px">Poora data ek file mein – full backup & restore</div></div>
+        <div style="margin-left:auto;color:var(--accent);font-size:.75rem;font-weight:600">Export →</div>
+      </div>
+      <div onclick="exportExcel()" style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .18s" onmouseover="this.style.borderColor='var(--income)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:1.4rem">📊</div>
+        <div><div style="font-weight:700;font-size:.84rem">Excel Workbook (.xlsx)</div><div style="font-size:.69rem;color:var(--muted);margin-top:2px">Transactions, Cards, EMI, Goals – CA ke liye ready</div></div>
+        <div style="margin-left:auto;color:var(--income);font-size:.75rem;font-weight:600">Export →</div>
+      </div>
+      <div onclick="exportCSV()" style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .18s" onmouseover="this.style.borderColor='var(--info)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:1.4rem">📋</div>
+        <div><div style="font-weight:700;font-size:.84rem">CSV (Transactions only)</div><div style="font-size:.69rem;color:var(--muted);margin-top:2px">Simple format – Google Sheets ya kisi bhi tool mein open karo</div></div>
+        <div style="margin-left:auto;color:var(--info);font-size:.75rem;font-weight:600">Export →</div>
+      </div>
+    </div>
+    <div class="mact"><button class="btn btn-ghost" onclick="closeM('mExport')">Close</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SK='pmCA2026';
+let S={transactions:[],creditCards:[],emis:[],goals:[],budgets:[],ccStatements:[],netWorth:{},settings:{taxRegime:'old'}};
+function loadS(){try{const d=localStorage.getItem(SK);if(d)S=JSON.parse(d);}catch(e){}}
+function saveS(){localStorage.setItem(SK,JSON.stringify(S));}
+loadS();
+
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  const tabs=['dash','txn','cc','emi','goals','tax','report','knowledge'];
+  const idx=tabs.indexOf(id);
+  document.querySelectorAll('.nt')[idx]?.classList.add('on');
+  if(id==='dash')renderDash();
+  if(id==='txn'){buildMF();renderTxList();renderBudgetPanel();}
+  if(id==='cc')renderCC();
+  if(id==='emi')renderEMI();
+  if(id==='goals')renderGoals();
+  if(id==='tax')calcTax();
+  if(id==='report'){buildRF();renderReport();}
+  if(id==='knowledge'){applyKnFilter('all','');document.getElementById('knSearch').value='';document.querySelectorAll('#knTabBar .fb').forEach((b,i)=>{b.classList.toggle('on',i===0);});}
+}
+
+let FS={type:'income',mode:'',upi:'',pt:'',platform:'',ccColor:'linear-gradient(135deg,#1a1a3e,#3d2c8d)',gico:'🎯'};
+document.getElementById('f-date').value=today();
+
+function setType(t){
+  FS.type=t;
+  ['inc','exp','trf'].forEach(k=>{const el=document.getElementById('tt-'+k);if(el)el.className='tt';});
+  const sub=document.getElementById('submitBtn');
+  if(t==='income'){document.getElementById('tt-inc').classList.add('ai');sub.className='subBtn sbI';sub.textContent='+ Add Income';}
+  else if(t==='expense'){document.getElementById('tt-exp').classList.add('ae');sub.className='subBtn sbE';sub.textContent='+ Add Expense';}
+  else{document.getElementById('tt-trf').classList.add('at');sub.className='subBtn sbT';sub.textContent='+ Add Transfer';}
+}
+function selMode(btn){
+  document.querySelectorAll('#modeChips .chip').forEach(c=>c.className='chip');
+  FS.mode=btn.dataset.m;
+  const cls=FS.mode==='UPI'?'cup':FS.mode.includes('Card')?'cca':FS.mode==='Cash'?'ccs':FS.mode==='Net Banking'?'cnb':'cwl';
+  btn.classList.add(cls);
+  document.getElementById('upiSel').style.display=FS.mode==='UPI'?'block':'none';
+  document.getElementById('ccSel').style.display=FS.mode==='Credit Card'?'block':'none';
+  if(FS.mode!=='UPI')FS.upi='';
+}
+function selUPI(btn){document.querySelectorAll('#upiSel .chip').forEach(c=>c.className='chip');btn.classList.add('cup');FS.upi=btn.dataset.u;}
+function selPT(btn){
+  document.querySelectorAll('#ptChips .chip').forEach(c=>c.className='chip');
+  FS.pt=btn.dataset.pt;btn.classList.add(FS.pt==='Online'?'con':'cof');
+  document.getElementById('platFg').style.display=FS.pt==='Online'?'block':'none';
+  if(FS.pt==='Offline')FS.platform='';
+}
+function selPL(btn){document.querySelectorAll('#platFg .chip').forEach(c=>c.className='chip');btn.classList.add('con');FS.platform=btn.dataset.pl;}
+function selCCC(btn){document.querySelectorAll('#ccColorChips .chip').forEach(c=>c.className='chip');btn.classList.add('cca');FS.ccColor=btn.dataset.c;}
+function selGIco(btn){document.querySelectorAll('#mGoal .chip[data-ico]').forEach(c=>c.className='chip');btn.classList.add('con');FS.gico=btn.dataset.ico;}
+
+function checkDupe(){
+  const amt=parseFloat(gv('f-amt')),dt=gv('f-date'),eid=gv('f-eid');
+  if(!amt||!dt){document.getElementById('dupeWarn').style.display='none';return;}
+  const dupe=S.transactions.some(t=>t.id!==parseInt(eid)&&t.amount===amt&&t.date===dt);
+  document.getElementById('dupeWarn').style.display=dupe?'block':'none';
+}
+
+function submitTx(){
+  const desc=gv('f-desc'),amt=parseFloat(gv('f-amt')),dt=gv('f-date');
+  if(!desc)return toast('❌ Description daalo','#ff4d6d');
+  if(!amt||amt<=0)return toast('❌ Valid amount daalo','#ff4d6d');
+  if(!dt)return toast('❌ Date select karo','#ff4d6d');
+  const eid=gv('f-eid');
+  const tx={id:eid?parseInt(eid):Date.now(),type:FS.type,description:desc,amount:amt,date:dt,
+    gst:parseFloat(gv('f-gst'))||0,category:gv('f-cat')||'Other',
+    paymentMode:FS.mode,upiApp:FS.upi,purchaseType:FS.pt,platform:FS.platform,
+    merchant:gv('f-merchant'),ccId:FS.mode==='Credit Card'?(gv('f-ccid')||''):'',
+    recurring:gv('f-recur'),note:gv('f-note'),createdAt:new Date().toISOString()};
+  if(eid){const i=S.transactions.findIndex(t=>t.id===parseInt(eid));if(i>-1)S.transactions[i]=tx;sv('f-eid','');}
+  else{
+    S.transactions.unshift(tx);
+    if(tx.ccId){const cc=S.creditCards.find(c=>c.id===tx.ccId);if(cc)cc.outstanding=(cc.outstanding||0)+tx.amount;}
+  }
+  saveS();clearForm();buildMF();renderTxList();renderBudgetPanel();renderDash();chkAlerts();
+  toast(tx.type==='income'?'✅ Income add ho gaya!':tx.type==='expense'?'✅ Expense add ho gaya!':'✅ Transfer add ho gaya!',tx.type==='income'?'#00c97a':'#ff4d6d');
+}
+function clearForm(){
+  ['f-desc','f-amt','f-gst','f-merchant','f-note','f-eid'].forEach(id=>sv(id,''));
+  document.getElementById('f-date').value=today();
+  document.getElementById('f-cat').value='';document.getElementById('f-recur').value='';
+  document.getElementById('recurNote').style.display='none';document.getElementById('dupeWarn').style.display='none';
+  FS={...FS,mode:'',upi:'',pt:'',platform:''};
+  document.querySelectorAll('#modeChips .chip,#upiSel .chip,#ptChips .chip,#platFg .chip').forEach(c=>c.className='chip');
+  ['upiSel','ccSel','platFg'].forEach(id=>document.getElementById(id).style.display='none');
+}
+
+function delTx(id){
+  if(!confirm('Delete karna chahte ho?'))return;
+  const tx=S.transactions.find(t=>t.id===id);
+  if(tx?.ccId){const cc=S.creditCards.find(c=>c.id===tx.ccId);if(cc)cc.outstanding=Math.max(0,(cc.outstanding||0)-tx.amount);}
+  S.transactions=S.transactions.filter(t=>t.id!==id);
+  saveS();buildMF();renderTxList();renderDash();chkAlerts();toast('🗑 Deleted','#7c5cfc');
+}
+function editTx(id){
+  const tx=S.transactions.find(t=>t.id===id);if(!tx)return;
+  sv('e-id',tx.id);sv('e-desc',tx.description);sv('e-amt',tx.amount);
+  sv('e-date',tx.date);sv('e-note',tx.note||'');sv('e-gst',tx.gst||0);
+  openM('mEdit');
+}
+function saveEdit(){
+  const id=parseInt(gv('e-id'));const i=S.transactions.findIndex(t=>t.id===id);if(i<0)return;
+  S.transactions[i]={...S.transactions[i],description:gv('e-desc'),
+    amount:parseFloat(gv('e-amt'))||S.transactions[i].amount,date:gv('e-date'),
+    note:gv('e-note'),gst:parseFloat(gv('e-gst'))||0};
+  saveS();renderTxList();renderDash();closeM('mEdit');toast('✅ Updated','#00c97a');
+}
+
+let curF='all';
+function setF(f,btn){curF=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderTxList();}
+function buildMF(){
+  const sel=document.getElementById('mFilter'),cur=sel.value;
+  const ms=[...new Set(S.transactions.map(t=>t.date.slice(0,7)))].sort().reverse();
+  sel.innerHTML='<option value="">📅 All</option>';
+  ms.forEach(m=>{const[y,mo]=m.split('-');sel.innerHTML+=`<option value="${m}"${m===cur?' selected':''}>${new Date(y,mo-1).toLocaleString('default',{month:'short',year:'numeric'})}</option>`;});
+}
+function renderTxList(){
+  const srch=document.getElementById('srchBox').value.toLowerCase();
+  const mo=document.getElementById('mFilter').value;
+  const list=S.transactions.filter(t=>{
+    const ft=curF==='all'||(curF==='income'&&t.type==='income')||(curF==='expense'&&t.type==='expense')||
+      (curF==='upi'&&t.paymentMode==='UPI')||(curF==='cc'&&t.paymentMode==='Credit Card')||
+      (curF==='online'&&t.purchaseType==='Online')||(curF==='offline'&&t.purchaseType==='Offline')||
+      (curF==='gst'&&t.gst>0)||(curF==='recur'&&t.recurring);
+    const fs=!srch||[t.description,t.category,t.merchant,t.platform,t.note,t.paymentMode,t.upiApp].filter(Boolean).some(x=>x.toLowerCase().includes(srch));
+    const fm=!mo||t.date.startsWith(mo);
+    return ft&&fs&&fm;
+  });
+  renderRows(list,document.getElementById('txList'));
+}
+const ICOS={Salary:'💼',Freelance:'💻',Business:'🏢','Investment Return':'📈','Cashback/Reward':'🎁','Food & Dining':'🍽️',Grocery:'🛒','Coffee & Snacks':'☕',Electricity:'💡','Mobile/DTH':'📱',Internet:'🌐',Rent:'🏠','Clothing & Fashion':'👗',Electronics:'📱','Petrol/CNG':'⛽','Auto/Cab':'🛺','Healthcare/Medicine':'🏥','Education/Tuition':'📚',Entertainment:'🎬','Travel/Vacation':'✈️',Subscription:'🔄',Insurance:'🛡️','SIP/Investment':'📊','EMI Payment':'📦','CC Bill Payment':'💳','Home Loan EMI':'🏠'};
+function txIco(t){return ICOS[t.category]||(t.type==='income'?'💚':t.type==='transfer'?'🔄':'🔴');}
+function renderRows(list,el){
+  if(!list.length){el.innerHTML='<div class="empty"><div class="em">📋</div><p>Koi transaction nahi mila</p></div>';return;}
+  el.innerHTML=list.map(t=>{
+    const ds=new Date(t.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    const sign=t.type==='income'?'+':t.type==='transfer'?'⟳':'-';
+    const mT=t.paymentMode?`<span class="tag ${t.paymentMode==='UPI'?'tup':t.paymentMode.includes('Card')?'tcc':t.paymentMode==='Cash'?'tcs':t.paymentMode==='Net Banking'?'tnb':'twl'}">${t.upiApp||t.paymentMode}</span>`:'';
+    const ptT=t.purchaseType?`<span class="tag ${t.purchaseType==='Online'?'ton':'tof'}">${t.purchaseType}</span>`:'';
+    const plT=t.platform?`<span class="tag ton">${t.platform}</span>`:'';
+    const gT=t.gst>0?`<span class="tag tgst">GST ₹${t.gst}</span>`:'';
+    const rT=t.recurring?`<span class="tag trecur">🔄 ${t.recurring}</span>`:'';
+    return`<div class="txrow">
+      <div class="txico ${t.type}">${txIco(t)}</div>
+      <div class="txbody">
+        <div class="txdesc">${t.description}${t.merchant?` <span style="color:var(--muted);font-weight:400;font-size:.76rem">· ${t.merchant}</span>`:''}</div>
+        <div class="txmeta">${ds} ${mT}${ptT}${plT}<span class="tag tcat">${t.category}</span>${gT}${rT}${t.note?`<span style="color:var(--muted)">· ${t.note}</span>`:''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <div class="txamt ${t.type}">${sign}₹${t.amount.toLocaleString('en-IN',{minimumFractionDigits:2})}</div>
+        <div class="txact">
+          <button class="iab iabe" onclick="editTx(${t.id})">✏</button>
+          <button class="iab iabd" onclick="delTx(${t.id})">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addBudget(){
+  const cat=gv('b-cat'),amt=parseFloat(gv('b-amt'));
+  if(!cat||!amt)return toast('❌ Category aur amount daalo','#ff4d6d');
+  const ex=S.budgets.findIndex(b=>b.cat===cat);
+  if(ex>-1)S.budgets[ex].limit=amt; else S.budgets.push({cat,limit:amt});
+  saveS();closeM('mBudget');renderBudgetPanel();renderDash();toast('✅ Budget set ho gaya','#00c97a');
+}
+function renderBudgetPanel(){
+  const el=document.getElementById('budgetList');
+  if(!S.budgets.length){el.innerHTML='<div style="color:var(--muted);font-size:.8rem">Koi budget nahi.</div>';return;}
+  const mo=today().slice(0,7);
+  el.innerHTML=S.budgets.map(b=>{
+    const spent=S.transactions.filter(t=>t.type==='expense'&&t.category===b.cat&&t.date.startsWith(mo)).reduce((s,t)=>s+t.amount,0);
+    const pct=Math.min(100,Math.round((spent/b.limit)*100));
+    const cls=pct>=100?'over':pct>=80?'warn':'ok';
+    return`<div class="brow">
+      <div class="brow-top"><span>${b.cat}</span><span style="color:${pct>=100?'var(--expense)':pct>=80?'var(--warn)':'var(--muted2)'}">₹${spent.toLocaleString('en-IN')} / ₹${b.limit.toLocaleString('en-IN')}</span></div>
+      <div class="btrack"><div class="bfill ${cls}" style="width:${pct}%"></div></div>
+      <div class="bpct"><span style="cursor:pointer;color:var(--expense);font-size:.62rem" onclick="delBudget('${b.cat}')">× Remove</span><span>${pct}%${pct>=100?' 🚨':pct>=80?' ⚠️':''}</span></div>
+    </div>`;
+  }).join('');
+}
+function delBudget(cat){S.budgets=S.budgets.filter(b=>b.cat!==cat);saveS();renderBudgetPanel();}
+function chkAlerts(){
+  const mo=today().slice(0,7),ac=document.getElementById('alertsBox'),alerts=[];
+  S.budgets.forEach(b=>{
+    const spent=S.transactions.filter(t=>t.type==='expense'&&t.category===b.cat&&t.date.startsWith(mo)).reduce((s,t)=>s+t.amount,0);
+    const pct=Math.round((spent/b.limit)*100);
+    if(pct>=100)alerts.push(`<div class="abanner">🚨 <strong>${b.cat}</strong> budget exceed ho gaya! ₹${spent.toLocaleString('en-IN')} / ₹${b.limit.toLocaleString('en-IN')}</div>`);
+    else if(pct>=80)alerts.push(`<div class="abanner warn">⚠️ <strong>${b.cat}</strong> budget 80% use ho gaya (${pct}%)</div>`);
+  });
+  S.creditCards.forEach(cc=>{
+    const d=getDue(cc),days=Math.ceil((d-new Date())/(1000*60*60*24));
+    if(days<=5&&days>0&&(cc.outstanding||0)>0)
+      alerts.push(`<div class="abanner${days<=2?'':' warn'}">💳 ${cc.bank} ${cc.name}: Due in ${days} days! ₹${cc.outstanding.toLocaleString('en-IN')}</div>`);
+  });
+  ac.innerHTML=alerts.join('');
+}
+
+let payingCC='';
+function addCC(){
+  const name=gv('cc-name'),bank=gv('cc-bank');
+  if(!name)return toast('❌ Card name daalo','#ff4d6d');
+  const cc={id:'cc_'+Date.now(),name,bank,last4:gv('cc-last4')||'****',
+    limit:parseFloat(gv('cc-limit'))||0,outstanding:parseFloat(gv('cc-out'))||0,
+    statementDate:parseInt(gv('cc-stmt'))||1,dueDays:parseInt(gv('cc-due'))||20,
+    minPct:parseFloat(gv('cc-minpct'))||5,color:FS.ccColor,createdAt:new Date().toISOString()};
+  S.creditCards.push(cc);
+  saveS();closeM('mCC');renderCC();populateCC();toast('✅ Card add ho gaya!','#00c97a');
+  ['cc-name','cc-last4','cc-limit','cc-out','cc-stmt'].forEach(id=>sv(id,''));
+}
+function getDue(cc){
+  const n=new Date();let sd=new Date(n.getFullYear(),n.getMonth(),cc.statementDate||1);
+  if(sd<=n)sd=new Date(n.getFullYear(),n.getMonth()+1,cc.statementDate||1);
+  const d=new Date(sd);d.setDate(d.getDate()+(cc.dueDays||20));return d;
+}
+function renderCC(){
+  const grid=document.getElementById('ccGrid');
+  const addBtn='<div class="cc-add" onclick="openM(\'mCC\')"><div style="font-size:1.4rem">＋</div><div style="font-size:.78rem;font-weight:600">New Card Add Karo</div></div>';
+  if(!S.creditCards.length){grid.innerHTML=addBtn;renderCCStmts();return;}
+  const now=new Date();
+  grid.innerHTML=S.creditCards.map(cc=>{
+    const pct=cc.limit?Math.min(100,(cc.outstanding/cc.limit)*100):0;
+    const due=getDue(cc),days=Math.ceil((due-now)/(1000*60*60*24));
+    const acls=days<=3?'cca-danger':days<=7?'cca-warn':'cca-ok';
+    const atxt=days<=0?'OVERDUE':days<=3?days+'d LEFT!':days<=7?days+'d left':'On Track';
+    return`<div class="cccard" style="background:${cc.color}">
+      <div class="ccbank">${cc.bank}</div><div class="ccname">${cc.name}</div>
+      <div class="ccnum">•••• •••• •••• ${cc.last4}</div>
+      <div class="ccstats">
+        <div class="ccstat"><div class="csl">Outstanding</div><div class="csv">₹${(cc.outstanding||0).toLocaleString('en-IN')}</div></div>
+        <div class="ccstat"><div class="csl">Due Date</div><div class="csv">${due.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</div></div>
+        <div class="ccstat"><div class="csl">Limit</div><div class="csv">₹${(cc.limit||0).toLocaleString('en-IN')}</div></div>
+      </div>
+      ${cc.limit?`<div class="ccbar"><div class="ccbarfill" style="width:${pct}%"></div></div>`:''}
+      <div class="ccalert ${acls}">${atxt}</div>
+    </div>`;
+  }).join('')+addBtn;
+  renderCCStmts();
+}
+function renderCCStmts(){
+  const el=document.getElementById('ccStmts');
+  if(!S.creditCards.length){el.innerHTML='<div style="color:var(--muted);font-size:.8rem">Koi card nahi.</div>';return;}
+  const now=new Date(),mo=today().slice(0,7);
+  el.innerHTML=S.creditCards.map(cc=>{
+    const due=getDue(cc),days=Math.ceil((due-now)/(1000*60*60*24));
+    const stmt=S.ccStatements.find(s=>s.ccId===cc.id&&s.month===mo);
+    const amt=stmt?stmt.amount:(cc.outstanding||0);
+    const paid=stmt?.paid||false;
+    const min=Math.ceil(amt*(cc.minPct||5)/100);
+    const urg=days<=3?'color:var(--expense)':days<=7?'color:var(--warn)':'';
+    return`<div class="strow${paid?' paid':''}">
+      <div>
+        <div style="font-weight:700;font-size:.84rem">${cc.bank} ${cc.name} ••${cc.last4}</div>
+        <div style="font-size:.7rem;color:var(--muted);margin-top:2px">Due: ${due.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}${days>0?`<span style="${urg}"> · ${days} din baaki</span>`:'<span style="color:var(--expense)"> · OVERDUE!</span>'}</div>
+        <div style="font-size:.68rem;color:var(--muted)">Min Due: ₹${min.toLocaleString('en-IN')} | Full: ₹${amt.toLocaleString('en-IN')}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.92rem;margin-bottom:5px">₹${amt.toLocaleString('en-IN')}</div>
+        ${paid?'<div class="paid-lbl">✅ PAID</div>':`<button class="paybtn" onclick="openPayModal('${cc.id}')">Pay Karo</button>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+function openPayModal(id){
+  const cc=S.creditCards.find(c=>c.id===id);if(!cc)return;
+  payingCC=id;
+  document.getElementById('payBody').innerHTML=`
+    <div style="margin-bottom:10px;padding:9px;background:var(--surface);border-radius:8px">
+      <div style="font-weight:700">${cc.bank} ${cc.name}</div>
+      <div style="font-size:.78rem;color:var(--muted)">Outstanding: ₹${(cc.outstanding||0).toLocaleString('en-IN')}</div>
+    </div>
+    <div class="fg"><label>Pay Amount (₹)</label><input type="number" id="pay-amt" value="${cc.outstanding||0}"/></div>
+    <div class="fg"><label>Payment Mode</label><select id="pay-mode"><option>UPI</option><option>Net Banking</option><option>NEFT/RTGS</option><option>Cheque</option></select></div>
+    <div class="fg"><label>Payment Date</label><input type="date" id="pay-date" value="${today()}"/></div>`;
+  openM('mPay');
+}
+function confirmPay(){
+  const cc=S.creditCards.find(c=>c.id===payingCC);if(!cc)return;
+  const amt=parseFloat(document.getElementById('pay-amt').value)||0;
+  const mode=document.getElementById('pay-mode').value;
+  const date=document.getElementById('pay-date').value;
+  cc.outstanding=Math.max(0,(cc.outstanding||0)-amt);
+  const mo=today().slice(0,7);
+  let stmt=S.ccStatements.find(s=>s.ccId===payingCC&&s.month===mo);
+  if(!stmt)S.ccStatements.push({id:'st_'+Date.now(),ccId:payingCC,month:mo,amount:amt,paid:true,paidDate:date});
+  else{stmt.paid=true;stmt.paidDate=date;}
+  S.transactions.unshift({id:Date.now(),type:'expense',description:`${cc.bank} ${cc.name} CC Bill`,
+    amount:amt,date,category:'CC Bill Payment',paymentMode:mode,purchaseType:'',platform:'',
+    merchant:cc.bank,ccId:'',recurring:'',gst:0,note:`CC payment ${mo}`,createdAt:new Date().toISOString()});
+  saveS();renderCC();renderDash();closeM('mPay');toast('✅ CC Payment done!','#00c97a');
+}
+
+function addEMI(){
+  const name=gv('em-name'),total=parseFloat(gv('em-total')),monthly=parseFloat(gv('em-monthly')),months=parseInt(gv('em-months')),start=gv('em-start');
+  if(!name||!total||!monthly||!months||!start)return toast('❌ Sab required fields fill karo','#ff4d6d');
+  S.emis.push({id:'emi_'+Date.now(),name,total,monthly,months,paidMonths:parseInt(gv('em-paid'))||0,
+    emiDay:parseInt(gv('em-day'))||5,startDate:start,bank:gv('em-bank'),
+    rate:parseFloat(gv('em-rate'))||0,ccId:gv('em-cc'),createdAt:new Date().toISOString()});
+  saveS();renderEMI();renderDash();closeM('mEMI');toast('✅ EMI add ho gaya!','#00c97a');
+}
+function renderEMI(){
+  const el=document.getElementById('emiGrid');
+  if(!S.emis.length){el.innerHTML='<div style="color:var(--muted);font-size:.8rem">Koi EMI nahi.</div>';return;}
+  const now=new Date();
+  el.innerHTML=S.emis.map(e=>{
+    const rem=e.months-e.paidMonths,pct=Math.round((e.paidMonths/e.months)*100);
+    const nxt=new Date(now.getFullYear(),now.getMonth(),e.emiDay||5);
+    if(nxt<now)nxt.setMonth(nxt.getMonth()+1);
+    const dl=Math.ceil((nxt-now)/(1000*60*60*24));
+    const totalInt=e.rate>0?Math.round(e.total*(e.rate/100)*(e.months/12)):0;
+    return`<div class="emicard">
+      <div class="emihead">
+        <div><div style="font-weight:700;font-size:.88rem">${e.name}</div><div style="font-size:.67rem;color:var(--muted)">${e.bank||'–'}${e.rate>0?` · ${e.rate}% p.a.`:''}</div></div>
+        <div style="text-align:right"><div class="emiamt">₹${e.monthly.toLocaleString('en-IN')}<span style="font-size:.6rem;color:var(--muted)">/mo</span></div>
+          <div style="font-size:.66rem;color:${dl<=3?'var(--expense)':'var(--muted)'}">Next: ${nxt.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} (${dl}d)</div></div>
+      </div>
+      <div class="emirprog"><div class="emirpfill" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.67rem;color:var(--muted)">
+        <span>Paid: ${e.paidMonths}/${e.months}</span><span>${pct}% done</span><span>Left: ₹${(rem*e.monthly).toLocaleString('en-IN')}</span>
+      </div>
+      ${totalInt>0?`<div style="font-size:.66rem;color:var(--muted);margin-top:3px">Approx. interest: ₹${totalInt.toLocaleString('en-IN')}</div>`:''}
+      <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+        ${e.paidMonths<e.months?`<button class="btn btn-ghost btn-sm" onclick="markEMI('${e.id}')">✅ This Month Paid</button>`:'<span style="color:var(--income);font-size:.76rem;font-weight:700">🎉 FULLY PAID!</span>'}
+        <button class="btn btn-ghost btn-sm" style="color:var(--expense)" onclick="delEMI('${e.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function markEMI(id){
+  const e=S.emis.find(x=>x.id===id);if(!e||e.paidMonths>=e.months)return;
+  e.paidMonths++;
+  S.transactions.unshift({id:Date.now(),type:'expense',description:`EMI: ${e.name}`,
+    amount:e.monthly,date:today(),category:'EMI Payment',paymentMode:e.ccId?'Credit Card':'Net Banking',
+    purchaseType:'',platform:'',merchant:e.bank||'',ccId:e.ccId||'',recurring:'monthly',gst:0,note:'',createdAt:new Date().toISOString()});
+  saveS();renderEMI();renderDash();toast('✅ EMI paid!','#00c97a');
+}
+function delEMI(id){if(!confirm('Delete?'))return;S.emis=S.emis.filter(e=>e.id!==id);saveS();renderEMI();renderDash();toast('🗑 Deleted','#7c5cfc');}
+
+function addGoal(){
+  const name=gv('g-name'),target=parseFloat(gv('g-target'));
+  if(!name||!target)return toast('❌ Name aur target daalo','#ff4d6d');
+  S.goals.push({id:'g_'+Date.now(),name,target,saved:parseFloat(gv('g-saved'))||0,
+    targetDate:gv('g-date'),monthly:parseFloat(gv('g-monthly'))||0,icon:FS.gico,createdAt:new Date().toISOString()});
+  saveS();renderGoals();closeM('mGoal');toast('✅ Goal add ho gaya!','#00c97a');
+}
+function renderGoals(){
+  const el=document.getElementById('goalGrid');
+  if(!S.goals.length){el.innerHTML='<div style="color:var(--muted);font-size:.8rem">Koi goal nahi.</div>';return;}
+  const now=new Date();
+  el.innerHTML=S.goals.map(g=>{
+    const pct=Math.min(100,Math.round((g.saved/g.target)*100)),left=g.target-g.saved;
+    let eta='';
+    if(g.monthly>0&&left>0){const m=Math.ceil(left/g.monthly);const d=new Date(now.getFullYear(),now.getMonth()+m,1);eta=`ETA: ${d.toLocaleDateString('en-IN',{month:'short',year:'numeric'})} (~${m} months)`;}
+    if(g.targetDate&&g.saved<g.target){const td=new Date(g.targetDate);const dl=Math.ceil((td-now)/(1000*60*60*24));eta=`Target: ${td.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} (${dl>0?dl+'d left':'OVERDUE'})`;}
+    return`<div class="goalcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:1.15rem">${g.icon}</span><span style="font-weight:700;font-size:.88rem">${g.name}</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted2)">₹${g.saved.toLocaleString('en-IN')} / ₹${g.target.toLocaleString('en-IN')}</div>
+      </div>
+      <div class="goaltrack"><div class="goalfill" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)"><span>${pct}% achieved</span><span>₹${left.toLocaleString('en-IN')} remaining</span></div>
+      ${eta?`<div style="font-size:.66rem;color:var(--info);margin-top:3px">${eta}</div>`:''}
+      ${pct>=100?'<div style="color:var(--income);font-weight:700;font-size:.8rem;margin-top:5px">🎉 GOAL ACHIEVED!</div>':''}
+      <div style="display:flex;gap:5px;margin-top:9px">
+        <button class="btn btn-ghost btn-sm" onclick="addToGoal('${g.id}')">+ Add Money</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--expense)" onclick="delGoal('${g.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function addToGoal(id){
+  const g=S.goals.find(x=>x.id===id);if(!g)return;
+  const amt=parseFloat(prompt(`${g.name} mein kitna add karna hai? (₹)`));
+  if(!amt||amt<=0)return;
+  g.saved=Math.min(g.target,g.saved+amt);
+  saveS();renderGoals();renderDash();toast('✅ Goal updated!','#00c97a');
+}
+function delGoal(id){if(!confirm('Delete?'))return;S.goals=S.goals.filter(g=>g.id!==id);saveS();renderGoals();toast('🗑 Deleted','#7c5cfc');}
+
+function filterByMode(txs,mode){
+  const now=new Date();
+  if(mode==='this_month'){const m=today().slice(0,7);return txs.filter(t=>t.date.startsWith(m));}
+  if(mode==='last_month'){const d=new Date();d.setMonth(d.getMonth()-1);const m=d.toISOString().slice(0,7);return txs.filter(t=>t.date.startsWith(m));}
+  if(mode==='this_fy'){const fy=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;return txs.filter(t=>t.date>=`${fy}-04-01`&&t.date<=`${fy+1}-03-31`);}
+  if(mode==='last_fy'){const fy=(now.getMonth()>=3?now.getFullYear():now.getFullYear()-1)-1;return txs.filter(t=>t.date>=`${fy}-04-01`&&t.date<=`${fy+1}-03-31`);}
+  return txs;
+}
+function renderDash(){
+  const mode=document.getElementById('fyFilter').value||'this_month';
+  const mo=today().slice(0,7);
+  const allTx=filterByMode(S.transactions,mode);
+  const inc=allTx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp=allTx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const tInc=S.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const tExp=S.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const bal=tInc-tExp;
+  const fmt=n=>'₹'+Math.abs(n).toLocaleString('en-IN');
+  sv2('ds-inc','₹'+inc.toLocaleString('en-IN'));sv2('ds-inc2',allTx.filter(t=>t.type==='income').length+' entries');
+  sv2('ds-exp','₹'+exp.toLocaleString('en-IN'));sv2('ds-exp2',allTx.filter(t=>t.type==='expense').length+' entries');
+  const be=document.getElementById('ds-bal');be.textContent=(bal<0?'-':'')+fmt(bal);be.style.color=bal>=0?'var(--income)':'var(--expense)';
+  sv2('ds-bal2',bal>=0?'✅ Surplus':'⚠️ Deficit');
+  const tCC=S.creditCards.reduce((s,c)=>s+(c.outstanding||0),0);
+  sv2('ds-cc','₹'+tCC.toLocaleString('en-IN'));
+  if(S.creditCards.length){const e=S.creditCards.map(c=>({c,d:getDue(c)})).sort((a,b)=>a.d-b.d)[0];const dl=Math.ceil((e.d-new Date())/(1000*60*60*24));sv2('ds-cc2',`${e.c.name} · ${dl>0?dl+'d left':'OVERDUE'}`);}
+  const emiAmt=S.emis.filter(e=>e.paidMonths<e.months).reduce((s,e)=>s+e.monthly,0);
+  sv2('ds-emi','₹'+emiAmt.toLocaleString('en-IN'));sv2('ds-emi2',S.emis.filter(e=>e.paidMonths<e.months).length+' active');
+  const nw=S.netWorth||{};
+  const assets=(nw.bank||0)+(nw.fd||0)+(nw.mf||0)+(nw.ppf||0)+(nw.re||0)+(nw.gold||0)+(nw.oa||0)+bal;
+  const liab=(nw.hl||0)+(nw.pl||0)+tCC+(nw.ol||0);
+  const netW=assets-liab;
+  const ne=document.getElementById('ds-nw');ne.textContent=(netW<0?'-':'')+fmt(netW);ne.style.color=netW>=0?'var(--info)':'var(--expense)';
+  sv2('ds-nw2',netW>=0?'Positive':'Check liabilities');
+  const n=new Date();const fyStart=n.getMonth()>=3?n.getFullYear():n.getFullYear()-1;
+  document.getElementById('fyBadge').textContent=`FY ${fyStart}-${String(fyStart+1).slice(-2)}`;
+  renderMC(allTx);renderCC2(allTx);renderTC();renderOC(allTx);
+  const bd=document.getElementById('dashBudget');
+  if(!S.budgets.length){bd.innerHTML='<div style="color:var(--muted);font-size:.78rem">Koi budget set nahi.</div>';}
+  else{bd.innerHTML=S.budgets.slice(0,5).map(b=>{
+    const spent=S.transactions.filter(t=>t.type==='expense'&&t.category===b.cat&&t.date.startsWith(mo)).reduce((s,t)=>s+t.amount,0);
+    const pct=Math.min(100,Math.round((spent/b.limit)*100));const cls=pct>=100?'over':pct>=80?'warn':'ok';
+    return`<div class="brow"><div class="brow-top"><span>${b.cat}</span><span style="color:${pct>=100?'var(--expense)':pct>=80?'var(--warn)':'var(--muted2)'}">₹${spent.toLocaleString('en-IN')} / ₹${b.limit.toLocaleString('en-IN')}</span></div><div class="btrack"><div class="bfill ${cls}" style="width:${pct}%"></div></div><div class="bpct">${pct}%${pct>=100?' 🚨':pct>=80?' ⚠️':''}</div></div>`;
+  }).join('');}
+  renderRows(S.transactions.slice(0,6),document.getElementById('recentList'));
+  chkAlerts();
+}
+function renderMC(txs){
+  const exp=txs.filter(t=>t.type==='expense'),modes={};
+  exp.forEach(t=>{const m=t.upiApp||t.paymentMode||'Unknown';modes[m]=(modes[m]||0)+t.amount;});
+  const s=Object.entries(modes).sort((a,b)=>b[1]-a[1]).slice(0,6),max=s[0]?.[1]||1;
+  const c=['#4ade80','#f59e0b','#94a3b8','#818cf8','#38bdf8','#fb923c'];
+  document.getElementById('modeChart').innerHTML=s.length?s.map(([k,v],i)=>`<div class="bcrow"><div class="bclab">${k}</div><div class="bctrack"><div class="bcfill" style="width:${(v/max)*100}%;background:${c[i]}"></div></div><div class="bcval">₹${v.toLocaleString('en-IN')}</div></div>`).join(''):'<div style="color:var(--muted);font-size:.78rem">Koi expense nahi</div>';
+}
+function renderCC2(txs){
+  const exp=txs.filter(t=>t.type==='expense'),cats={};
+  exp.forEach(t=>{cats[t.category||'Other']=(cats[t.category||'Other']||0)+t.amount;});
+  const s=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,7),max=s[0]?.[1]||1;
+  const c=['#ff4d6d','#fb923c','#fbbf24','#34d399','#38bdf8','#818cf8','#f472b6'];
+  document.getElementById('catChart').innerHTML=s.length?s.map(([k,v],i)=>`<div class="bcrow"><div class="bclab">${k}</div><div class="bctrack"><div class="bcfill" style="width:${(v/max)*100}%;background:${c[i]}"></div></div><div class="bcval">₹${v.toLocaleString('en-IN')}</div></div>`).join(''):'<div style="color:var(--muted);font-size:.78rem">Koi expense nahi</div>';
+}
+function renderTC(){
+  const now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toISOString().slice(0,7));}
+  const data=months.map(m=>{const txs=S.transactions.filter(t=>t.date.startsWith(m));return{m:m.slice(5),inc:txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp:txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0)};});
+  const maxV=Math.max(...data.map(d=>Math.max(d.inc,d.exp)),1);
+  document.getElementById('trendChart').innerHTML=data.map(d=>`<div class="tcol"><div class="tbars"><div class="tbar" style="height:${(d.inc/maxV)*74}px;background:var(--income)" title="Income ₹${d.inc.toLocaleString('en-IN')}"></div><div class="tbar" style="height:${(d.exp/maxV)*74}px;background:var(--expense)" title="Exp ₹${d.exp.toLocaleString('en-IN')}"></div></div><div class="tlbl">${d.m}</div></div>`).join('');
+}
+function renderOC(txs){
+  const exp=txs.filter(t=>t.type==='expense');
+  const on=exp.filter(t=>t.purchaseType==='Online').reduce((s,t)=>s+t.amount,0);
+  const off=exp.filter(t=>t.purchaseType==='Offline').reduce((s,t)=>s+t.amount,0);
+  const tot=on+off||1;
+  document.getElementById('onlineChart').innerHTML=`<div class="bcrow"><div class="bclab">🌐 Online</div><div class="bctrack"><div class="bcfill" style="width:${(on/tot)*100}%;background:var(--accent)"></div></div><div class="bcval">₹${on.toLocaleString('en-IN')}</div></div><div class="bcrow"><div class="bclab">🏪 Offline</div><div class="bctrack"><div class="bcfill" style="width:${(off/tot)*100}%;background:var(--cash)"></div></div><div class="bcval">₹${off.toLocaleString('en-IN')}</div></div>`;
+  const plats={};
+  exp.filter(t=>t.platform).forEach(t=>{plats[t.platform]=(plats[t.platform]||0)+t.amount;});
+  const sorted=Object.entries(plats).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  document.getElementById('platformChart').innerHTML=sorted.length?'<div style="font-size:.66rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Top Platforms</div>'+sorted.map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:.75rem;padding:3px 0;border-bottom:1px solid var(--border)"><span>${k}</span><span style="font-family:\'JetBrains Mono\',monospace;color:var(--expense)">₹${v.toLocaleString('en-IN')}</span></div>`).join(''):'<div style="color:var(--muted);font-size:.76rem">No online transactions</div>';
+}
+
+let taxR='old';
+function setRegime(r){taxR=r;document.getElementById('taxRegOld').className=r==='old'?'btn btn-primary':'btn btn-ghost';document.getElementById('taxRegNew').className=r==='new'?'btn btn-primary':'btn btn-ghost';calcTax();}
+function calcTax(){
+  const gross=parseFloat(document.getElementById('tx-salary')?.value)||0;
+  if(!gross){document.getElementById('taxResult').innerHTML='<div style="color:var(--muted);font-size:.82rem">Pehle income daalo →</div>';return;}
+  const hra=parseFloat(document.getElementById('tx-hra')?.value)||0;
+  const rent=parseFloat(document.getElementById('tx-rent')?.value)||0;
+  const city=document.getElementById('tx-city')?.value||'nonmetro';
+  const c80=Math.min(parseFloat(document.getElementById('tx-80c')?.value)||0,150000);
+  const c80d=parseFloat(document.getElementById('tx-80d')?.value)||0;
+  const nps=Math.min(parseFloat(document.getElementById('tx-nps')?.value)||0,50000);
+  const hloan=Math.min(parseFloat(document.getElementById('tx-homeloan')?.value)||0,200000);
+  const othr=parseFloat(document.getElementById('tx-other')?.value)||0;
+  const hraMax=Math.min(hra,Math.max(0,rent-gross*(city==='metro'?0.5:0.4)*0.1),gross*(city==='metro'?0.5:0.4));
+  const txOld=Math.max(0,gross-50000-hraMax-c80-c80d-nps-hloan-othr);
+  const txNew=Math.max(0,gross-75000);
+  const calcSlabs=(inc,r)=>{
+    let t=0;
+    if(r==='old'){if(inc<=250000)t=0;else if(inc<=500000)t=(inc-250000)*.05;else if(inc<=1000000)t=12500+(inc-500000)*.2;else t=112500+(inc-1000000)*.3;if(inc<=500000)t=Math.max(0,t-12500);}
+    else{const s=[[300000,0],[300000,.05],[300000,.1],[300000,.15],[300000,.2],[Infinity,.3]];let p=0;s.forEach(([w,rate])=>{if(inc<=p)return;const chunk=Math.min(inc-p,w);t+=chunk*rate;p+=w;});if(inc<=700000)t=0;}
+    return Math.max(0,Math.round(t));
+  };
+  const tO=calcSlabs(txOld,'old'),tN=calcSlabs(txNew,'new');
+  const cO=Math.round(tO*.04),cN=Math.round(tN*.04);
+  const totO=tO+cO,totN=tN+cN;
+  const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  const row=(l,v)=>`<div class="taxrow"><span style="color:var(--muted2)">${l}</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600">${v}</span></div>`;
+  const better=totO<=totN?'old':'new';
+  if(taxR==='old'){
+    document.getElementById('taxResult').innerHTML=row('Gross Income',fmt(gross))+row('Standard Deduction','₹50,000')+(hraMax>0?row('HRA Exemption','-'+fmt(hraMax)):'')+row('80C','-'+fmt(c80))+(c80d?row('80D','-'+fmt(c80d)):'')+( nps?row('80CCD(1B)','-'+fmt(nps)):'')+( hloan?row('Sec 24b','-'+fmt(hloan)):'')
+      +row('Taxable Income','<strong>'+fmt(txOld)+'</strong>')+row('Income Tax',fmt(tO))+row('Cess (4%)',fmt(cO))
+      +`<div class="taxrow" style="border:none;margin-top:4px"><span style="font-weight:700">Total Tax</span><span style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--expense)">${fmt(totO)}</span></div>`
+      +(better==='old'?`<div style="margin-top:9px;padding:8px 10px;background:rgba(0,201,122,.08);border:1px solid rgba(0,201,122,.2);border-radius:8px;font-size:.71rem;color:var(--income)">✅ Old Regime better hai (₹${fmt(totN-totO)} bachoge)</div>`:`<div style="margin-top:9px;padding:8px 10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:8px;font-size:.71rem;color:var(--warn)">💡 New Regime mein ₹${fmt(totO-totN)} kam tax lagega! Switch karo.</div>`);
+  } else {
+    document.getElementById('taxResult').innerHTML=row('Gross Income',fmt(gross))+row('Standard Deduction (New)','₹75,000')+row('Taxable Income','<strong>'+fmt(txNew)+'</strong>')+row('Income Tax (New Slabs)',fmt(tN))+row('Cess (4%)',fmt(cN))
+      +`<div class="taxrow" style="border:none;margin-top:4px"><span style="font-weight:700">Total Tax</span><span style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--expense)">${fmt(totN)}</span></div>`
+      +(better==='new'?`<div style="margin-top:9px;padding:8px 10px;background:rgba(0,201,122,.08);border:1px solid rgba(0,201,122,.2);border-radius:8px;font-size:.71rem;color:var(--income)">✅ New Regime better hai!</div>`:`<div style="margin-top:9px;padding:8px 10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:8px;font-size:.71rem;color:var(--warn)">💡 Old Regime mein ₹${fmt(totN-totO)} kam tax lagega!</div>`);
+  }
+}
+
+function openNW(){
+  const nw=S.netWorth||{};
+  ['bank','fd','mf','ppf','re','gold','oa','hl','pl','ol'].forEach(k=>{const el=document.getElementById('nw-'+k);if(el)el.value=nw[k]||'';});
+  sv('nw-cc',S.creditCards.reduce((s,c)=>s+(c.outstanding||0),0));
+  openM('mNW');
+}
+function saveNW(){
+  S.netWorth={bank:+gv('nw-bank')||0,fd:+gv('nw-fd')||0,mf:+gv('nw-mf')||0,ppf:+gv('nw-ppf')||0,re:+gv('nw-re')||0,gold:+gv('nw-gold')||0,oa:+gv('nw-oa')||0,hl:+gv('nw-hl')||0,pl:+gv('nw-pl')||0,ol:+gv('nw-ol')||0};
+  saveS();closeM('mNW');renderDash();toast('✅ Net worth updated!','#00c97a');
+}
+
+function buildRF(){
+  const sel=document.getElementById('rptMonth'),cur=sel.value;
+  const ms=[...new Set(S.transactions.map(t=>t.date.slice(0,7)))].sort().reverse();
+  sel.innerHTML='';
+  ms.forEach(m=>{const[y,mo]=m.split('-');sel.innerHTML+=`<option value="${m}"${m===cur?' selected':''}>${new Date(y,mo-1).toLocaleString('default',{month:'long',year:'numeric'})}</option>`;});
+  if(!cur&&ms.length)sel.value=ms[0];
+}
+function renderReport(){
+  const mo=document.getElementById('rptMonth').value;if(!mo)return;
+  const txs=S.transactions.filter(t=>t.date.startsWith(mo));
+  const inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp=txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const gst=txs.reduce((s,t)=>s+(t.gst||0),0);
+  const[y,mth]=mo.split('-');
+  const mName=new Date(y,mth-1).toLocaleString('default',{month:'long',year:'numeric'});
+  const fmt=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2});
+  document.getElementById('reportContent').innerHTML=`
+    <div class="panel" style="margin-bottom:13px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px">
+        ${[['Total Income',fmt(inc),'var(--income)'],['Total Expense',fmt(exp),'var(--expense)'],['Net Savings',fmt(inc-exp),inc-exp>=0?'var(--income)':'var(--expense)'],['GST Paid',fmt(gst),'var(--emi)']].map(([l,v,c])=>`<div style="text-align:center;padding:10px;background:var(--surface);border-radius:9px"><div style="font-size:.62rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:4px">${l}</div><div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:${c}">${v}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="dot"></span>${mName} – All Transactions (${txs.length})</div>
+      <div style="overflow-x:auto">
+        <table class="report-table">
+          <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Payment Mode</th><th>Platform</th><th>GST (₹)</th><th>Type</th><th style="text-align:right">Amount (₹)</th></tr></thead>
+          <tbody>
+            ${txs.sort((a,b)=>new Date(a.date)-new Date(b.date)).map(t=>`<tr>
+              <td>${new Date(t.date).toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}</td>
+              <td>${t.description}${t.merchant?` <span style="color:var(--muted);font-size:.8em">(${t.merchant})</span>`:''}</td>
+              <td>${t.category}</td><td>${t.upiApp||t.paymentMode||'–'}</td>
+              <td>${t.platform||t.purchaseType||'–'}</td>
+              <td>${t.gst>0?t.gst.toLocaleString('en-IN',{minimumFractionDigits:2}):'–'}</td>
+              <td><span style="color:${t.type==='income'?'var(--income)':'var(--expense)'}">${t.type==='income'?'Income':t.type==='transfer'?'Transfer':'Expense'}</span></td>
+              <td style="text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600;color:${t.type==='income'?'var(--income)':'var(--expense)'}">${t.type==='income'?'+':'–'}${t.amount.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+            </tr>`).join('')}
+            <tr class="tot"><td colspan="7" style="text-align:right">Net (Income – Expense):</td><td style="text-align:right;font-family:'JetBrains Mono',monospace;color:${inc-exp>=0?'var(--income)':'var(--expense)'}">${inc-exp>=0?'+':'–'}${Math.abs(inc-exp).toLocaleString('en-IN',{minimumFractionDigits:2})}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT FUNCTIONS
+// ═══════════════════════════════════════════════
+function exportJSON(){
+  if(!S.transactions.length&&!S.creditCards.length)return toast('❌ Koi data nahi','#ff4d6d');
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`paisa_backup_${today()}.json`;a.click();
+  closeM('mExport');toast('✅ JSON Export ho gaya!','#00c97a');
+}
+
+function exportCSV(){
+  if(!S.transactions.length)return toast('❌ Koi transaction nahi','#ff4d6d');
+  const headers=['Date','Description','Type','Category','Amount (₹)','GST (₹)','Payment Mode','UPI App','Purchase Type','Platform','Merchant','Recurring','Note'];
+  const rows=S.transactions.map(t=>[
+    t.date,t.description,t.type,t.category||'',t.amount,t.gst||0,
+    t.paymentMode||'',t.upiApp||'',t.purchaseType||'',t.platform||'',
+    t.merchant||'',t.recurring||'',t.note||''
+  ]);
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`transactions_${today()}.csv`;a.click();
+  closeM('mExport');toast('✅ CSV Export ho gaya!','#00c97a');
+}
+
+function exportExcel(){
+  if(!S.transactions.length&&!S.creditCards.length&&!S.emis.length&&!S.goals.length)
+    return toast('❌ Koi data nahi','#ff4d6d');
+  if(typeof XLSX==='undefined')return toast('❌ XLSX library load nahi hui','#ff4d6d');
+  const wb=XLSX.utils.book_new();
+
+  // ── Sheet 1: Transactions ──
+  if(S.transactions.length){
+    const txData=[['Date','Description','Type','Category','Amount (₹)','GST (₹)','Payment Mode','UPI App','Purchase Type','Platform','Merchant','Recurring','Note'],
+      ...S.transactions.map(t=>[t.date,t.description,t.type,t.category||'',t.amount,t.gst||0,t.paymentMode||'',t.upiApp||'',t.purchaseType||'',t.platform||'',t.merchant||'',t.recurring||'',t.note||''])
+    ];
+    const wsT=XLSX.utils.aoa_to_sheet(txData);
+    wsT['!cols']=[{wch:12},{wch:30},{wch:10},{wch:20},{wch:12},{wch:10},{wch:15},{wch:12},{wch:12},{wch:12},{wch:15},{wch:10},{wch:25}];
+    XLSX.utils.book_append_sheet(wb,wsT,'Transactions');
+  }
+
+  // ── Sheet 2: Credit Cards ──
+  if(S.creditCards.length){
+    const ccData=[['Card Name','Bank','Last 4','Credit Limit (₹)','Outstanding (₹)','Statement Date','Due Days','Min Due %'],
+      ...S.creditCards.map(c=>[c.name,c.bank,c.last4,c.limit||0,c.outstanding||0,c.statementDate||1,c.dueDays||20,c.minPct||5])
+    ];
+    const wsC=XLSX.utils.aoa_to_sheet(ccData);
+    wsC['!cols']=[{wch:20},{wch:12},{wch:8},{wch:15},{wch:15},{wch:15},{wch:12},{wch:12}];
+    XLSX.utils.book_append_sheet(wb,wsC,'Credit Cards');
+  }
+
+  // ── Sheet 3: EMI ──
+  if(S.emis.length){
+    const emiData=[['Item','Total Amount (₹)','EMI/Month (₹)','Total Months','Paid Months','Remaining','Bank','Interest Rate %','Start Date'],
+      ...S.emis.map(e=>[e.name,e.total,e.monthly,e.months,e.paidMonths,e.months-e.paidMonths,e.bank||'',e.rate||0,e.startDate||''])
+    ];
+    const wsE=XLSX.utils.aoa_to_sheet(emiData);
+    wsE['!cols']=[{wch:22},{wch:15},{wch:15},{wch:14},{wch:12},{wch:12},{wch:15},{wch:15},{wch:13}];
+    XLSX.utils.book_append_sheet(wb,wsE,'EMI & Loans');
+  }
+
+  // ── Sheet 4: Goals ──
+  if(S.goals.length){
+    const goalData=[['Goal Name','Target (₹)','Saved (₹)','Remaining (₹)','Progress %','Monthly Plan (₹)','Target Date'],
+      ...S.goals.map(g=>[g.name,g.target,g.saved,g.target-g.saved,Math.round((g.saved/g.target)*100),g.monthly||0,g.targetDate||''])
+    ];
+    const wsG=XLSX.utils.aoa_to_sheet(goalData);
+    wsG['!cols']=[{wch:22},{wch:13},{wch:13},{wch:14},{wch:12},{wch:15},{wch:13}];
+    XLSX.utils.book_append_sheet(wb,wsG,'Savings Goals');
+  }
+
+  // ── Sheet 5: Monthly Summary ──
+  const months=[...new Set(S.transactions.map(t=>t.date.slice(0,7)))].sort().reverse().slice(0,12);
+  if(months.length){
+    const summaryData=[['Month','Total Income (₹)','Total Expense (₹)','Net Savings (₹)','Savings %','GST Paid (₹)','Transactions'],
+      ...months.map(m=>{
+        const txs=S.transactions.filter(t=>t.date.startsWith(m));
+        const inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+        const exp=txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+        const gst=txs.reduce((s,t)=>s+(t.gst||0),0);
+        const [y,mo]=m.split('-');
+        const mName=new Date(y,mo-1).toLocaleString('default',{month:'long',year:'numeric'});
+        return[mName,inc,exp,inc-exp,inc>0?Math.round(((inc-exp)/inc)*100):0,gst,txs.length];
+      })
+    ];
+    const wsS=XLSX.utils.aoa_to_sheet(summaryData);
+    wsS['!cols']=[{wch:18},{wch:16},{wch:16},{wch:15},{wch:12},{wch:13},{wch:13}];
+    XLSX.utils.book_append_sheet(wb,wsS,'Monthly Summary');
+  }
+
+  XLSX.writeFile(wb,`PaisaManager_${today()}.xlsx`);
+  closeM('mExport');toast('✅ Excel Export ho gaya! 5 sheets!','#00c97a');
+}
+
+// ═══════════════════════════════════════════════
+// IMPORT FUNCTIONS
+// ═══════════════════════════════════════════════
+let impTab='json';
+function switchImpTab(t){
+  impTab=t;
+  document.getElementById('imp-json-body').style.display=t==='json'?'block':'none';
+  document.getElementById('imp-excel-body').style.display=t==='excel'?'block':'none';
+  document.getElementById('imp-tab-json').className=t==='json'?'btn btn-primary btn-sm':'btn btn-ghost btn-sm';
+  document.getElementById('imp-tab-excel').className=t==='excel'?'btn btn-primary btn-sm':'btn btn-ghost btn-sm';
+  document.getElementById('impBtn').style.display=t==='json'?'block':'none';
+}
+
+function handleExcelImport(input){
+  const file=input.files[0];if(!file)return;
+  const statusEl=document.getElementById('excelImportStatus');
+  statusEl.style.display='block';statusEl.style.color='var(--info)';
+  statusEl.textContent='📊 File padhhi ja rahi hai...';
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=new Uint8Array(e.target.result);
+      const wb=XLSX.read(data,{type:'array'});
+      let imported={transactions:0,creditCards:0,emis:0,goals:0};
+
+      // ── Read Transactions sheet ──
+      if(wb.SheetNames.includes('Transactions')){
+        const ws=wb.Sheets['Transactions'];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1});
+        const dataRows=rows.slice(1).filter(r=>r[0]&&r[1]);
+        const existIds=new Set(S.transactions.map(t=>t.date+t.description+t.amount));
+        dataRows.forEach((r,i)=>{
+          const key=r[0]+r[1]+r[4];
+          if(!existIds.has(key)){
+            S.transactions.push({id:Date.now()+i,type:r[2]||'expense',description:r[1]||'',
+              date:r[0]||today(),amount:parseFloat(r[4])||0,gst:parseFloat(r[5])||0,
+              category:r[3]||'Other',paymentMode:r[6]||'',upiApp:r[7]||'',purchaseType:r[8]||'',
+              platform:r[9]||'',merchant:r[10]||'',recurring:r[11]||'',note:r[12]||'',
+              createdAt:new Date().toISOString()});
+            imported.transactions++;existIds.add(key);
+          }
+        });
+      }
+
+      // ── Read Credit Cards sheet ──
+      if(wb.SheetNames.includes('Credit Cards')){
+        const ws=wb.Sheets['Credit Cards'];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1});
+        rows.slice(1).filter(r=>r[0]&&r[1]).forEach((r,i)=>{
+          const exists=S.creditCards.some(c=>c.bank===r[1]&&c.last4===String(r[2]));
+          if(!exists){
+            S.creditCards.push({id:'cc_'+Date.now()+i,name:r[0]||'',bank:r[1]||'',
+              last4:String(r[2]||'****'),limit:parseFloat(r[3])||0,outstanding:parseFloat(r[4])||0,
+              statementDate:parseInt(r[5])||1,dueDays:parseInt(r[6])||20,minPct:parseFloat(r[7])||5,
+              color:'linear-gradient(135deg,#1a1a3e,#3d2c8d)',createdAt:new Date().toISOString()});
+            imported.creditCards++;
+          }
+        });
+      }
+
+      // ── Read EMI sheet ──
+      if(wb.SheetNames.includes('EMI & Loans')){
+        const ws=wb.Sheets['EMI & Loans'];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1});
+        rows.slice(1).filter(r=>r[0]).forEach((r,i)=>{
+          const exists=S.emis.some(e=>e.name===r[0]&&e.total===parseFloat(r[1]));
+          if(!exists){
+            S.emis.push({id:'emi_'+Date.now()+i,name:r[0]||'',total:parseFloat(r[1])||0,
+              monthly:parseFloat(r[2])||0,months:parseInt(r[3])||1,paidMonths:parseInt(r[4])||0,
+              bank:r[6]||'',rate:parseFloat(r[7])||0,startDate:r[8]||today(),
+              emiDay:5,createdAt:new Date().toISOString()});
+            imported.emis++;
+          }
+        });
+      }
+
+      // ── Read Goals sheet ──
+      if(wb.SheetNames.includes('Savings Goals')){
+        const ws=wb.Sheets['Savings Goals'];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1});
+        rows.slice(1).filter(r=>r[0]).forEach((r,i)=>{
+          const exists=S.goals.some(g=>g.name===r[0]);
+          if(!exists){
+            S.goals.push({id:'g_'+Date.now()+i,name:r[0]||'',target:parseFloat(r[1])||0,
+              saved:parseFloat(r[2])||0,monthly:parseFloat(r[5])||0,targetDate:r[6]||'',
+              icon:'🎯',createdAt:new Date().toISOString()});
+            imported.goals++;
+          }
+        });
+      }
+
+      saveS();populateCC();renderDash();buildMF();
+      const msg=`✅ Import complete! Transactions: ${imported.transactions}, Cards: ${imported.creditCards}, EMI: ${imported.emis}, Goals: ${imported.goals}`;
+      statusEl.style.color='var(--income)';statusEl.textContent=msg;
+      toast('✅ Excel Import ho gaya!','#00c97a');
+      setTimeout(()=>closeM('mImport'),1800);
+    }catch(err){
+      statusEl.style.color='var(--expense)';
+      statusEl.textContent='❌ File read nahi ho saki: '+err.message;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function doImport(){
+  if(impTab==='excel')return;
+  try{
+    const data=JSON.parse(document.getElementById('importData').value.trim());
+    if(!confirm('Import karna chahte ho? Existing data ke saath merge hoga.'))return;
+    const merge=(arr,imp)=>{const ids=new Set(arr.map(x=>x.id));return[...arr,...(imp||[]).filter(x=>!ids.has(x.id))];};
+    S.transactions=merge(S.transactions,data.transactions);
+    S.creditCards=merge(S.creditCards,data.creditCards);
+    S.emis=merge(S.emis,data.emis);
+    S.goals=merge(S.goals,data.goals);
+    if(data.budgets)S.budgets=data.budgets;
+    if(data.netWorth)S.netWorth=data.netWorth;
+    if(data.ccStatements)S.ccStatements=merge(S.ccStatements,data.ccStatements);
+    saveS();closeM('mImport');renderDash();populateCC();buildMF();
+    toast('✅ JSON Import complete!','#00c97a');
+  }catch(e){toast('❌ Invalid JSON – check karke dobara try karo','#ff4d6d');}
+}
+function populateCC(){
+  const opts=S.creditCards.map(c=>`<option value="${c.id}">${c.bank} ${c.name} ••${c.last4}</option>`).join('');
+  const f=document.getElementById('f-ccid');if(f)f.innerHTML='<option value="">– Choose –</option>'+opts;
+  const e=document.getElementById('em-cc');if(e)e.innerHTML='<option value="">No card</option>'+opts;
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',next);
+  document.getElementById('thlbl').textContent=next==='light'?'🌙 Dark':'☀️ Light';
+  localStorage.setItem('pmTheme',next);
+}
+(function(){const s=localStorage.getItem('pmTheme')||'dark';document.documentElement.setAttribute('data-theme',s);const el=document.getElementById('thlbl');if(el)el.textContent=s==='light'?'🌙 Dark':'☀️ Light';})();
+document.addEventListener('keydown',e=>{if(e.key==='t'||e.key==='T'){if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;toggleTheme();}});
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+function today(){return new Date().toISOString().split('T')[0];}
+function gv(id){return document.getElementById(id)?.value||'';}
+function sv(id,val){const el=document.getElementById(id);if(el)el.value=val;}
+function sv2(id,html){const el=document.getElementById(id);if(el)el.innerHTML=html;}
+let toastT;
+function toast(msg,color='#7c5cfc'){const el=document.getElementById('toast');el.innerHTML=msg;el.style.borderColor=color;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2800);}
+
+function exportExcelReport(){
+  const mo=document.getElementById('rptMonth').value;
+  if(!mo)return toast('❌ Pehle month select karo','#ff4d6d');
+  if(typeof XLSX==='undefined')return toast('❌ XLSX library load nahi hui','#ff4d6d');
+  const txs=S.transactions.filter(t=>t.date.startsWith(mo)).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(!txs.length)return toast('❌ Is month koi transaction nahi','#ff4d6d');
+  const[y,mth]=mo.split('-');
+  const mName=new Date(y,mth-1).toLocaleString('default',{month:'long',year:'numeric'});
+  const inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp=txs.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const gst=txs.reduce((s,t)=>s+(t.gst||0),0);
+  const wb=XLSX.utils.book_new();
+  const sheetData=[
+    [`${mName} – Monthly Statement`],[],
+    ['Summary',''],['Total Income',inc],['Total Expense',exp],['Net Savings',inc-exp],['GST Paid',gst],[],
+    ['Date','Description','Category','Payment Mode','Platform','GST (₹)','Type','Amount (₹)'],
+    ...txs.map(t=>[t.date,t.description+(t.merchant?` (${t.merchant})`:''),t.category,t.upiApp||t.paymentMode||'–',t.platform||t.purchaseType||'–',t.gst>0?t.gst:0,t.type==='income'?'Income':t.type==='transfer'?'Transfer':'Expense',t.type==='income'?t.amount:-t.amount]),
+    [],[`Net (Income – Expense)`,'','','','','','',inc-exp]
+  ];
+  const ws=XLSX.utils.aoa_to_sheet(sheetData);
+  ws['!cols']=[{wch:12},{wch:30},{wch:18},{wch:15},{wch:13},{wch:10},{wch:10},{wch:13}];
+  XLSX.utils.book_append_sheet(wb,ws,mName.slice(0,31));
+  XLSX.writeFile(wb,`Report_${mo}.xlsx`);
+  toast('✅ Report Excel export ho gayi!','#00c97a');
+}
+
+
+// ═══════════════════════════════════════════════
+// FINANCE KNOWLEDGE BY SK GUPTA SIR
+// ═══════════════════════════════════════════════
+const KN_DATA=[
+  // ── DIRECT TAX ──
+  {id:1,cat:'direct',icon:'📊',badge:'Direct Tax',title:'Income Tax Slabs FY 2025-26',
+   desc:'Dono regimes ke tax slabs — New Regime ab default hai. Sahi regime choose karna sabse bada tax saving trick hai!',
+   tips:[
+     {ico:'💡',text:'New Regime (Default): ₹0–3L = 0%, ₹3–7L = 5%, ₹7–10L = 10%, ₹10–12L = 15%, ₹12–15L = 20%, >₹15L = 30%'},
+     {ico:'💡',text:'Old Regime: ₹0–2.5L = 0%, ₹2.5–5L = 5%, ₹5–10L = 20%, >₹10L = 30%'},
+     {ico:'🎯',text:'New Regime mein ₹75,000 standard deduction milti hai aur ₹7L tak zero tax (rebate u/s 87A)'},
+     {ico:'🎯',text:'Old Regime mein HRA + 80C + 80D + NPS = ₹3.5L+ deductions possible hain'},
+     {ico:'⚡',text:'Rule of thumb: Agar deductions > ₹3.75L hain toh Old Regime better, warna New Regime chunein'},
+   ],
+   extra:true,
+   extraHtml:`<table class="kn-table"><tr><th>Income Slab</th><th>New Regime</th><th>Old Regime</th></tr>
+     <tr><td>₹0 – ₹2,50,000</td><td>0%</td><td>0%</td></tr>
+     <tr><td>₹2,50,001 – ₹3,00,000</td><td>0%</td><td>5%</td></tr>
+     <tr><td>₹3,00,001 – ₹5,00,000</td><td>5%</td><td>5%</td></tr>
+     <tr><td>₹5,00,001 – ₹7,00,000</td><td>5%</td><td>20%</td></tr>
+     <tr><td>₹7,00,001 – ₹10,00,000</td><td>10%</td><td>20%</td></tr>
+     <tr><td>₹10,00,001 – ₹12,00,000</td><td>15%</td><td>30%</td></tr>
+     <tr><td>₹12,00,001 – ₹15,00,000</td><td>20%</td><td>30%</td></tr>
+     <tr><td>&gt; ₹15,00,000</td><td>30%</td><td>30%</td></tr>
+   </table><div class="kn-highlight">+ 4% Health & Education Cess sabki tax pe lagti hai. Surcharge alag se lagti hai agar income > ₹50L ho.</div>`},
+
+  {id:2,cat:'direct',icon:'🔖',badge:'Direct Tax',title:'Section 80C – ₹1.5 Lakh ki Chhoot (Old Regime)',
+   desc:'80C sabse popular deduction hai. Ek baar samajh lo toh ₹45,000 tak tax bach sakta hai (30% slab mein)!',
+   tips:[
+     {ico:'✅',text:'PPF (Public Provident Fund): Safe + 7.1% return + Tax-free maturity — sabse best option'},
+     {ico:'✅',text:'ELSS Mutual Fund: Highest returns potential, sirf 3 saal lock-in — equity exposure bhi milta hai'},
+     {ico:'✅',text:'EPF (Employee PF): Company bhi contribute karti hai — double benefit'},
+     {ico:'✅',text:'LIC Premium: Life cover bhi milti hai + 80C benefit'},
+     {ico:'✅',text:'NSC (National Savings Certificate): 7.7% guaranteed return, Post Office se milta hai'},
+     {ico:'✅',text:'Home Loan Principal: Ghar kharida hai toh principal repayment bhi 80C mein aata hai'},
+     {ico:'✅',text:'SSY (Sukanya Samriddhi): Beti ke liye — 8.2% return, Tax-free — best gift for daughter'},
+     {ico:'⚠️',text:'Limit: Maximum ₹1,50,000 per year. Isse zyada invest karo par deduction ₹1.5L tak hi milegi'},
+   ]},
+
+  {id:3,cat:'direct',icon:'🏥',badge:'Direct Tax',title:'Section 80D – Health Insurance Deduction',
+   desc:'Health insurance lo aur tax bhi bachao! Ye alag deduction hai — 80C limit pe asar nahi padta.',
+   tips:[
+     {ico:'💊',text:'Self + Spouse + Children ka insurance: <span class="kn-limit">₹25,000</span> deduction'},
+     {ico:'👴',text:'Parents (60 saal se kam) ka insurance: <span class="kn-limit">₹25,000</span> extra deduction'},
+     {ico:'👴',text:'Parents (60+ Senior Citizen) ka insurance: <span class="kn-limit">₹50,000</span> extra deduction'},
+     {ico:'🎯',text:'Maximum benefit: Self + Senior Citizen Parents = <span class="kn-amount">₹75,000</span> total deduction possible!'},
+     {ico:'💡',text:'Preventive Health Check-up: ₹5,000 extra deduction (above limit mein included hai)'},
+     {ico:'⚡',text:'Cash mein premium mat bhar — bank/online se bharoge tabhi deduction milegi'},
+   ]},
+
+  {id:4,cat:'direct',icon:'🏠',badge:'Direct Tax',title:'HRA – House Rent Allowance Tax Saving',
+   desc:'Job mein HRA milti hai? Rent pe rehte ho? Ye sabse bada tax saving tool hai salaried logo ke liye!',
+   tips:[
+     {ico:'📐',text:'HRA exemption = Min of: (a) Actual HRA received, (b) Rent paid – 10% of basic salary, (c) 50% basic salary (metro) / 40% basic (non-metro)'},
+     {ico:'💡',text:'Metro cities: Delhi, Mumbai, Chennai, Kolkata — 50% basic salary limit milti hai'},
+     {ico:'📄',text:'Rent receipt ZAROOR rakho — ₹1L/year se zyada rent pe landlord ka PAN bhi dena padega'},
+     {ico:'🏡',text:'Ghar mein rehte ho tab bhi Parents ko rent de sakte ho (registered rent agreement se)'},
+     {ico:'⚡',text:'Parents ko rent diya toh unki income mein add hoga — agar parents low slab mein hain toh family ka overall tax kam hoga'},
+     {ico:'⚠️',text:'Home Loan aur HRA dono simultaneously claim ho sakti hain (different cities mein)'},
+   ]},
+
+  {id:5,cat:'direct',icon:'💰',badge:'Direct Tax',title:'NPS – National Pension System Triple Tax Benefit',
+   desc:'NPS sabse underrated tax saving tool hai! 3 alag sections mein tax saving milti hai.',
+   tips:[
+     {ico:'1️⃣',text:'80CCD(1): NPS mein invest = 80C limit mein include hota hai (₹1.5L ke andar)'},
+     {ico:'2️⃣',text:'80CCD(1B): Extra ₹50,000 deduction — 80C se BILKUL ALAG! Ye sirf NPS ke liye reserved hai'},
+     {ico:'3️⃣',text:'80CCD(2): Employer NPS contribution = 10% of salary extra deduction (employee ki koi limit nahi!)'},
+     {ico:'💰',text:'Total NPS benefit: ₹2,00,000+ deduction possible in one financial year'},
+     {ico:'⚡',text:'30% tax slab mein ho toh ₹50,000 extra = ₹15,600 tax bachte hain sirf 80CCD(1B) se'},
+     {ico:'📊',text:'NPS return ~10-12% historically; Equity + Bonds + Govt Securities mix hota hai'},
+     {ico:'⚠️',text:'60 saal pe 60% lump sum withdraw kar sako (tax-free), baaki 40% se annuity leni padegi'},
+   ]},
+
+  {id:6,cat:'direct',icon:'🏦',badge:'Direct Tax',title:'Section 24b – Home Loan Interest Deduction',
+   desc:'Ghar kharida hai toh interest bhi tax mein faaydemand hai! Ye 80C se ALAG deduction hai.',
+   tips:[
+     {ico:'🏠',text:'Self-occupied property: Up to <span class="kn-limit">₹2,00,000</span>/year interest deduction'},
+     {ico:'🏘️',text:'Let-out property: Poora interest claim kar sakte ho (koi limit nahi!)'},
+     {ico:'🆕',text:'80EEA: First-time buyers (stamp duty ≤ ₹45L) ko extra ₹1.5L interest deduction (old regime)'},
+     {ico:'💡',text:'Loan lene se pehle construction complete hona chahiye — under-construction property pe limited benefit'},
+     {ico:'📋',text:'Bank se interest certificate le lo har March — ITR mein kaam aayega'},
+     {ico:'⚡',text:'Joint home loan = Both partners claim kar sakte hain — double family benefit'},
+   ]},
+
+  {id:7,cat:'direct',icon:'📅',badge:'Direct Tax',title:'Advance Tax – Penalty se Bachne ke Tips',
+   desc:'Sirf salaried nahi, koi bhi extra income hai (freelance, rent, FD interest) toh advance tax dena hota hai!',
+   tips:[
+     {ico:'📆',text:'Due Dates: 15 June = 15%, 15 Sept = 45%, 15 Dec = 75%, 15 March = 100% (FY)'},
+     {ico:'⚠️',text:'Total tax liability > ₹10,000 ho toh advance tax dena mandatory hai'},
+     {ico:'💸',text:'Penalty: Section 234B & 234C — 1% per month interest on unpaid tax'},
+     {ico:'✅',text:'Salaried ho aur TDS poora cut raha hai? Advance tax ki zaroorat nahi'},
+     {ico:'💡',text:'FD interest, rental income, freelance sab "Other Sources" ya "Business" mein aata hai — advance tax bharo'},
+     {ico:'🎯',text:'ITR deadline miss mat karo: ₹5,000 penalty (₹1,000 agar income < ₹5L)'},
+   ]},
+
+  {id:8,cat:'direct',icon:'📈',badge:'Direct Tax',title:'Capital Gains Tax – Investment Sell karne pe Tax',
+   desc:'Shares, Mutual Funds, Property, Gold becha toh Capital Gains Tax lagta hai. Smart planning se bachao!',
+   tips:[
+     {ico:'⏱️',text:'STCG (Short Term < 1 year): Equity shares/MF = 20% tax (earlier 15%)'},
+     {ico:'📅',text:'LTCG (Long Term > 1 year): Equity = 12.5% (₹1.25L/year exempt — earlier ₹1L)'},
+     {ico:'🏠',text:'Property LTCG (> 2 years): 12.5% without indexation OR reinvest in new house (Sec 54)'},
+     {ico:'💡',text:'Tax Harvesting: Har saal ₹1.25L LTCG realize karo — zero tax mein profits book karo'},
+     {ico:'⚡',text:'Equity MF: Ek saal se zyada hold karo — LTCG pe ₹1.25L free, baaki 12.5%'},
+     {ico:'🎯',text:'Debt MF (2023 ke baad): Slab rate se tax lagta hai — koi LTCG benefit nahi'},
+     {ico:'🏘️',text:'Property: Section 54EC bonds mein 6 month mein invest karo = LTCG exempt'},
+   ]},
+
+  // ── INDIRECT TAX (GST) ──
+  {id:9,cat:'indirect',icon:'🏭',badge:'Indirect Tax',title:'GST Basics – 5 Tax Rates Samjho',
+   desc:'Goods & Services Tax India ka sabse bada indirect tax hai. Buyer pay karta hai, seller government ko deta hai.',
+   tips:[
+     {ico:'0️⃣',text:'0% GST: Fresh vegetables, fruits, milk, eggs, curd, bread, salt — basic food items'},
+     {ico:'5️⃣',text:'5% GST: Packed food, coffee, tea, sugar, cooking oil, medicines, economy class flight'},
+     {ico:'1️⃣',text:'12% GST: Processed food, computers, mobile phones (some), business class flight'},
+     {ico:'1️⃣',text:'18% GST: Most services (restaurant AC), electronics, soaps, hair oil, capital goods'},
+     {ico:'2️⃣',text:'28% GST: Luxury cars, tobacco, aerated drinks, high-end electronics, casinos'},
+     {ico:'💎',text:'Special rates: Gold = 3%, Real estate = 5% (under construction)'},
+   ],
+   extra:true,
+   extraHtml:`<div class="kn-highlight">🔑 <strong>Input Tax Credit (ITC):</strong> Business mein GST pay kiya toh agle sale ke GST se ghata sakte ho — sirf B2B transactions pe, registered vendors se hi ITC milti hai!</div>`},
+
+  {id:10,cat:'gst',icon:'🧾',badge:'GST Tips',title:'GST Registration – Kab Zaroor Hai?',
+   desc:'GST registration kab lena chahiye aur kab nahi — ye samajhna business ke liye bahut important hai!',
+   tips:[
+     {ico:'📊',text:'Mandatory: Annual turnover > ₹40 Lakhs (goods) ya ₹20 Lakhs (services) — normal states'},
+     {ico:'📊',text:'Special states (NE + hill states): Limit ₹20L goods, ₹10L services'},
+     {ico:'🌐',text:'Online business (e-commerce seller): Turnover chahe kitni bhi ho — registration mandatory!'},
+     {ico:'🔄',text:'Interstate supply karte ho: ₹1 ki bhi supply pe registration chahiye'},
+     {ico:'💡',text:'Voluntary registration: Fayda — ITC milegi, B2B clients trusted vendor maaenge'},
+     {ico:'⚠️',text:'GSTIN nahi hai aur taxable supply kar rahe ho = heavy penalties + interest'},
+   ]},
+
+  {id:11,cat:'gst',icon:'💡',badge:'GST Tips',title:'Input Tax Credit (ITC) – Paise Bachao Tricks',
+   desc:'ITC GST ka sabse powerful feature hai — sahi se claim karo toh lakhon bacha sakte ho!',
+   tips:[
+     {ico:'✅',text:'ITC milta hai: Business purpose purchases pe — raw material, machinery, office supplies'},
+     {ico:'❌',text:'ITC nahi milta: Personal use, food & beverages, club memberships, motor vehicles (personal)'},
+     {ico:'📋',text:'Condition: Vendor ne GST return file kiya ho aur invoice match kare GSTR-2B mein'},
+     {ico:'🎯',text:'September rule: Previous FY ka ITC, current year ka September return tak claim karo — warna gone!'},
+     {ico:'💡',text:'RCM (Reverse Charge): Unregistered vendors se kharido toh tum khud GST pay karte ho aur ITC bhi lete ho'},
+     {ico:'⚡',text:'ITC reconciliation monthly karo — GSTR-2B se match karte raho vendors ka'},
+     {ico:'⚠️',text:'Fake ITC claim = 100% penalty + criminal prosecution — kabhi mat karo'},
+   ]},
+
+  {id:12,cat:'gst',icon:'📅',badge:'GST Tips',title:'GST Return Filing – Dates & Penalties',
+   desc:'GST return late file karne pe hefty penalties lagte hain. Calendar pe mark karo!',
+   tips:[
+     {ico:'📆',text:'GSTR-1 (Sales): Monthly = 11th, Quarterly (QRMP) = 13th of next month'},
+     {ico:'📆',text:'GSTR-3B (Summary + Payment): Monthly = 20th, Quarterly = 22nd/24th'},
+     {ico:'📆',text:'GSTR-9 (Annual Return): December 31st (FY end ke baad)'},
+     {ico:'💸',text:'Late fee: ₹50/day (CGST ₹25 + SGST ₹25), NIL return pe ₹20/day'},
+     {ico:'💸',text:'Interest: 18% per annum on unpaid tax — automatic lagti hai'},
+     {ico:'🎯',text:'QRMP Scheme: Small taxpayers (turnover < ₹5 Cr) = quarterly returns, monthly payments — kam hassle!'},
+     {ico:'⚡',text:'IFF (Invoice Furnishing Facility): QRMP mein quarterly GSTR-1 se pehle invoices upload karo = B2B clients ko ITC milegi'},
+   ]},
+
+  {id:13,cat:'indirect',icon:'🏷️',badge:'Indirect Tax',title:'Customs Duty – Import pe Tax',
+   desc:'Videsh se samaan mangwate ho ya export karte ho? Customs duty aur tax planning samjho.',
+   tips:[
+     {ico:'✈️',text:'Personal import (baggage): ₹50,000 free allowance (India mein rehne walo ke liye)'},
+     {ico:'📱',text:'Electronics personally laate ho: Mobile = ₹50K limit, laptop = ₹1 piece per trip free'},
+     {ico:'🏭',text:'Business import: Basic Customs Duty + IGST + Anti-dumping duty (kuch products pe)'},
+     {ico:'💡',text:'SEZ (Special Economic Zones): Export-import pe customs benefits — business ke liye faydemand'},
+     {ico:'🎯',text:'Advance Authorization: Inputs duty-free import kar sako agar export pe use hogi'},
+     {ico:'⚡',text:'MEIS/RoDTEP: Exporters ke liye government duty refund schemes — claim karo!'},
+   ]},
+
+  // ── INVESTMENT ──
+  {id:14,cat:'invest',icon:'📈',badge:'Investment',title:'Mutual Fund Tax Planning – ELSSvsOther',
+   desc:'Mutual funds mein invest karte ho? Tax efficient investment karna zaroori hai!',
+   tips:[
+     {ico:'🏆',text:'ELSS (Tax Saving Fund): 80C benefit + sirf 3 saal lock-in — sabse short lock-in among 80C options'},
+     {ico:'📊',text:'Equity Fund LTCG: 1 saal ke baad = 12.5% tax (₹1.25L exempt) — long term hold beneficial'},
+     {ico:'📋',text:'Debt Fund: Slab rate pe tax — high tax slab mein ho toh kaution raho'},
+     {ico:'💡',text:'SIP: Har installment ki holding period alag hoti hai — pehle waali units pehle sell hoti hain (FIFO)'},
+     {ico:'⚡',text:'Dividend Option vs Growth: Growth better hai tax ke liye — dividend pe immediately tax lagta hai'},
+     {ico:'🎯',text:'Tax Harvesting: Saal ke aakhir mein ₹1.25L LTCG book karo, fir dobara invest — zero tax mein profits'},
+   ]},
+
+  {id:15,cat:'invest',icon:'🪙',badge:'Investment',title:'Gold Investment – Tax Smart Ways',
+   desc:'Sone mein invest karna chahte ho? Tax-efficient tarike se karo!',
+   tips:[
+     {ico:'🏅',text:'Physical Gold: 3 saal baad bechne pe LTCG = 12.5% (indexation benefit nahi milti ab)'},
+     {ico:'📊',text:'Gold ETF: 1 saal baad LTCG = 12.5% — physical se better tax treatment'},
+     {ico:'🏛️',text:'Sovereign Gold Bond (SGB): RBI issue karta hai — maturity (8 saal) pe ZERO tax on capital gains!'},
+     {ico:'💡',text:'SGB extra benefit: 2.5% annual interest bhi milta hai (taxable) — sone ke upar interest!'},
+     {ico:'⚡',text:'SGB secondary market: 5 saal baad exchange pe becho = LTCG 12.5% lagta hai'},
+     {ico:'🎯',text:'Recommendation: SGB > Gold ETF > Gold Mutual Fund > Physical Gold (tax perspective se)'},
+   ]},
+
+  {id:16,cat:'invest',icon:'🏘️',badge:'Investment',title:'Real Estate Tax Planning',
+   desc:'Property khareedi ya bechi? Tax laws poori tarah samjho warna bada tax lag sakta hai!',
+   tips:[
+     {ico:'🔑',text:'LTCG on property (> 2 years): 12.5% without indexation (Budget 2024 change)'},
+     {ico:'🏠',text:'Section 54: Property becho aur 2 saal mein nayi property kharido = LTCG exempt!'},
+     {ico:'🔗',text:'Section 54EC: Property becho aur 6 mahine mein NHAI/REC bonds mein invest (max ₹50L) = Tax exempt'},
+     {ico:'🏗️',text:'Under-construction property: Possession ke baad 3 saal tak becho = LTCG'},
+     {ico:'💡',text:'Joint ownership: Husband-wife dono mein property — dono ₹1.25L LTCG exempt use kar sakte hain'},
+     {ico:'⚠️',text:'Circle rate vs Actual price: Agar circle rate se kam pe deal ho = dono parties pe tax implications'},
+   ]},
+
+  // ── SALARY TIPS ──
+  {id:17,cat:'salary',icon:'💼',badge:'Salary Tips',title:'Salary Restructuring – Legally Tax Bachao',
+   desc:'Salary components sahi set karo — same CTC pe zyada in-hand milegi aur kam tax lagega!',
+   tips:[
+     {ico:'🏠',text:'HRA maximize karo: Agar company office city mein hai toh HRA component badhao'},
+     {ico:'🍽️',text:'Food Coupons/Sodexo: ₹2,200/month tax-free meal allowance (monthly ₹50 per meal × 2 per day × 22 days)'},
+     {ico:'📱',text:'Phone & Internet reimbursement: Actual bills pe tax-free — ₹12,000–24,000/year claim karo'},
+     {ico:'🚗',text:'Car lease policy: Company car pe conveyance = partially tax exempt'},
+     {ico:'📚',text:'Books & Periodicals allowance: ₹1,200/month — bills lao, tax-free'},
+     {ico:'🎓',text:'Leave Travel Allowance (LTA): 4 saal mein 2 trips — actual travel pe tax exempt'},
+     {ico:'⚡',text:'Uniform Allowance (agar applicable): Company uniform pe allowance tax-free'},
+   ]},
+
+  {id:18,cat:'salary',icon:'🎁',badge:'Salary Tips',title:'Leave Encashment, Gratuity & Retirement Benefits',
+   desc:'Job chhodni ho ya retirement aaye — ye components tax planning mein important hain!',
+   tips:[
+     {ico:'👔',text:'Gratuity: Government employees = fully exempt. Private = ₹20,00,000 tak exempt (Budget 2023)'},
+     {ico:'🏖️',text:'Leave Encashment: Government = fully exempt at retirement. Private = ₹25,00,000 limit'},
+     {ico:'💼',text:'VRS (Voluntary Retirement): ₹5,00,000 exempt under section 10(10C)'},
+     {ico:'🏛️',text:'EPF withdrawal: 5 saal se pehle nikalo = taxable. 5 saal baad = tax free!'},
+     {ico:'💡',text:'NPS lump sum: 60% withdraw kar sakte ho maturity pe — TAX FREE!'},
+     {ico:'📊',text:'Superannuation: ₹1,50,000/year employer contribution = tax-free'},
+   ]},
+
+  {id:19,cat:'salary',icon:'🌍',badge:'Salary Tips',title:'Foreign Income & RNOR Status – NRI Tax Tips',
+   desc:'Foreign mein kaam karte the ya abhi karte ho? RNOR status tax saving ka bada mauka hai!',
+   tips:[
+     {ico:'🌐',text:'RNOR (Resident but Not Ordinarily Resident): India waapis aaye ho, 2-3 saal tak foreign income pe tax-free!'},
+     {ico:'📅',text:'RNOR conditions: Last 10 years mein 9 saal NRI raho ya last 7 saal mein ≤729 din India mein'},
+     {ico:'💰',text:'RNOR period mein: Foreign bank interest, foreign salary = India mein tax-free'},
+     {ico:'🏦',text:'FCNR account: NRI ke liye foreign currency deposits — India mein tax-free interest'},
+     {ico:'💡',text:'NRE account: Interest tax-free. NRO account: Interest taxable (TDS 30%)'},
+     {ico:'🔄',text:'DTAA (Double Tax Avoidance Agreement): India-US, India-UK jaisi treaties se double taxation bachao'},
+   ]},
+
+  // ── ADVANCED ──
+  {id:20,cat:'advanced',icon:'⚡',badge:'Advanced',title:'Tax Loss Harvesting – Losses se Profits Bachao',
+   desc:'Investment mein loss hua? Ghabrao mat — ye loss aapke future gains ka tax kam kar sakta hai!',
+   tips:[
+     {ico:'📉',text:'Capital loss ko capital gains se set-off kar sakte ho — tax kum lagega'},
+     {ico:'🔄',text:'STCL: Short term loss ko STCG aur LTCG dono se set-off kar sakte ho'},
+     {ico:'📊',text:'LTCL: Long term loss sirf LTCG se set-off hoti hai — STCG se nahi'},
+     {ico:'📅',text:'Carry forward: 8 saal tak loss carry forward ho sakta hai — ITR timely file karo'},
+     {ico:'💡',text:'Strategy: Year end mein loss waali investments becho, tax savings karo, fir dobara khareed lo (wash sale concept)'},
+     {ico:'⚠️',text:'Business loss: Speculation loss sirf speculation income se — carefully plan karo'},
+   ]},
+
+  {id:21,cat:'advanced',icon:'👨‍👩‍👧',badge:'Advanced',title:'Family Tax Planning – Income Splitting',
+   desc:'Akele mat baro sab tax — family mein samajhdari se distribute karo income!',
+   tips:[
+     {ico:'👩',text:'Spouse ko salary: Agar business hai toh spouse ko genuine salary do — unke slab mein tax'},
+     {ico:'🏠',text:'Property spouse ke naam pe: Rental income unki hogi — agar woh lower slab mein hain'},
+     {ico:'👴',text:'Parents ko gift: ₹50,000+ gift taxable — par senior citizen ka slab benefit mila sakte ho'},
+     {ico:'📊',text:'HUF (Hindu Undivided Family): Alag PAN, alag ₹2.5L exemption — family ka additional tax slab'},
+     {ico:'🎓',text:'Children ki higher education: Education loan interest = Section 80E mein deduction — koi limit nahi!'},
+     {ico:'⚡',text:'Clubbing provisions: Minor child income parent ki income mein club hoti hai — careful planning karo'},
+   ]},
+
+  {id:22,cat:'advanced',icon:'🏢',badge:'Advanced',title:'Business Tax Planning – Legal Deductions',
+   desc:'Business karte ho? Ye deductions aur tricks tumhara tax legitimately kam kar sakti hain!',
+   tips:[
+     {ico:'💻',text:'Presumptive Taxation (44AD): ₹3 Cr tak turnover waale businesses — 8% (cash) ya 6% (digital) income maan lo, no books needed'},
+     {ico:'👔',text:'Professionals (44ADA): ₹75L tak receipts — 50% presumptive income — doctors, CAs, lawyers ke liye'},
+     {ico:'🔧',text:'Depreciation: Assets pe depreciation claim karo — WDV method default hai'},
+     {ico:'🏗️',text:'Business expenses: Rent, salaries, electricity, internet, travel — sab deduct hota hai from business income'},
+     {ico:'📱',text:'Mobile, laptop, car: Business purpose pe use = depreciation + running costs deductible'},
+     {ico:'💡',text:'Advance against salary: Business se nahi — perquisite banta hai, tax lagta hai'},
+     {ico:'🎯',text:'Section 44AB: Turnover > ₹1 Cr = Tax Audit mandatory (₹10 Cr if 95% digital transactions)'},
+   ]},
+
+  {id:23,cat:'advanced',icon:'🔮',badge:'Advanced',title:'Year-End Tax Saving Checklist (March Rush)',
+   desc:'Financial year khatam hone waala hai? Ye checklist follow karo aur tax bachao!',
+   tips:[
+     {ico:'1️⃣',text:'80C: ₹1.5L limit fill hua? PPF, ELSS, LIC — abhi invest karo (March 31 deadline)'},
+     {ico:'2️⃣',text:'80CCD(1B): ₹50,000 NPS extra contribution — alag limit, zyada savings'},
+     {ico:'3️⃣',text:'80D: Health insurance premium pay hua? Receipt secure karo'},
+     {ico:'4️⃣',text:'Donations: 80G eligible NGO ko donate karo — 50-100% deduction milti hai'},
+     {ico:'5️⃣',text:'HRA: Rent receipts collect karo Jan-March ke — employer ko submit karo'},
+     {ico:'6️⃣',text:'Capital gains: ₹1.25L LTCG book karo (zero tax) — March se pehle'},
+     {ico:'7️⃣',text:'Form 12BB employer ko submit karo — sab investments declare karo'},
+     {ico:'8️⃣',text:'ITR filing: July 31 deadline — miss mat karo, penalty + interest lagti hai'},
+   ]},
+];
+
+function renderKnGrid(data){
+  const grid=document.getElementById('knGrid');
+  if(!data.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">🔍 Koi tip nahi mili — alag keyword try karo</div>';return;}
+  grid.innerHTML=data.map(k=>`
+    <div class="kn-card ${k.cat}">
+      <div class="kn-badge ${k.cat}">${k.icon} ${k.badge}</div>
+      <div class="kn-title">${k.title}</div>
+      <div class="kn-desc">${k.desc}</div>
+      <div class="kn-tips">
+        ${k.tips.map(t=>`<div class="kn-tip"><span class="kn-tip-ico">${t.ico}</span><span>${t.text}</span></div>`).join('')}
+      </div>
+      ${k.extra?`
+        <button class="kn-expand" onclick="toggleKnExtra(${k.id},this)">▼ Aur detail dekho</button>
+        <div class="kn-extra" id="kn-extra-${k.id}">${k.extraHtml}</div>
+      `:''}
+    </div>
+  `).join('');
+}
+
+let knFilter='all';
+function filterKn(cat,btn){
+  knFilter=cat;
+  document.querySelectorAll('#knTabBar .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const q=document.getElementById('knSearch').value.toLowerCase();
+  applyKnFilter(cat,q);
+}
+function searchKn(q){
+  applyKnFilter(knFilter,q.toLowerCase());
+}function applyKnFilter(cat,q){
+  let data=KN_DATA;
+  if(cat!=='all')data=data.filter(k=>k.cat===cat);
+  if(q)data=data.filter(k=>
+    k.title.toLowerCase().includes(q)||
+    k.desc.toLowerCase().includes(q)||
+    k.tips.some(t=>t.text.toLowerCase().includes(q))||
+    k.badge.toLowerCase().includes(q)
+  );
+  renderKnGrid(data);
+}
+function toggleKnExtra(id,btn){
+  const el=document.getElementById('kn-extra-'+id);
+  const isOpen=el.classList.toggle('open');
+  btn.textContent=isOpen?'▲ Kum karo':'▼ Aur detail dekho';
+}
+
+// Init knowledge page
+renderKnGrid(KN_DATA);
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const dz=document.getElementById('excelDropZone');
+  if(dz){
+    dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='var(--accent)';dz.style.background='rgba(124,92,252,.07)';});
+    dz.addEventListener('dragleave',()=>{dz.style.borderColor='';dz.style.background='';});
+    dz.addEventListener('drop',e=>{
+      e.preventDefault();dz.style.borderColor='';dz.style.background='';
+      const files=e.dataTransfer.files;
+      if(files.length){const inp=document.getElementById('excelImportFile');const dt=new DataTransfer();dt.items.add(files[0]);inp.files=dt.files;handleExcelImport(inp);}
+    });
+  }
+});
+
+populateCC();buildMF();renderDash();
+setTimeout(()=>{S.creditCards.forEach(cc=>{const d=getDue(cc),days=Math.ceil((d-new Date())/(1000*60*60*24));if(days<=5&&days>0&&(cc.outstanding||0)>0)toast(`⚠️ ${cc.bank} ${cc.name}: ${days} din mein due!`,days<=2?'#ff4d6d':'#f59e0b');});},600);
+</script>
+</body>
+</html>
